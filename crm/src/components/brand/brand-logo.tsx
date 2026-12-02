@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 /**
- * Brand surface for CRM PTMO OPERATION DEPT (Minda Optima).
+ * Brand surface for CRM PTMO SALES DEPT (Minda Optima).
  *
  * Assets
  * ------
@@ -35,11 +35,11 @@ import { cn } from '@/lib/utils';
  */
 
 /** Visible product name. Single source of truth for chrome + metadata. */
-export const PRODUCT_NAME = 'CRM PTMO OPERATION DEPT';
+export const PRODUCT_NAME = 'CRM PTMO SALES DEPT';
 
 /** Shortened lock-up for very tight chrome (mobile sidebar rail). */
 export const PRODUCT_NAME_SHORT = 'CRM PTMO';
-export const PRODUCT_NAME_SUFFIX = 'Operation Dept';
+export const PRODUCT_NAME_SUFFIX = 'Sales Dept';
 
 /** Owning organisation. */
 export const ORG_NAME = 'Minda Optima';

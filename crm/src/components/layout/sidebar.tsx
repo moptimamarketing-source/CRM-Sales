@@ -9,8 +9,8 @@ import { useTotalUnread } from "@/hooks/use-total-unread";
 import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
 import {
   Bell,
-  Bot,
   ClipboardList,
+  Bot,
   Phone,
   Crown,
   GitBranch,
@@ -21,6 +21,7 @@ import {
   Radio,
   Settings,
   Shield,
+  Target,
   User,
   UserCog,
   Users,
@@ -121,11 +122,16 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
-    labelKey: "groupConversations",
+    // Sales, not Operation: this copy is the Sales team's CRM, so the
+    // conversation group leads with the lead list. "Isu & Tindakan"
+    // (/issues) is Operation work; it moves down to the customer group
+    // rather than off the nav, because every page must stay reachable
+    // (route-surface.test.ts).
+    labelKey: "groupSales",
     items: [
       { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
+      { href: "/leads", labelKey: "leads", icon: Target },
       { href: "/ops/unanswered", labelKey: "ops", icon: MessageSquareWarning },
-      { href: "/issues", labelKey: "issues", icon: ClipboardList },
       { href: "/calls", labelKey: "calls", icon: Phone },
     ],
   },
@@ -134,6 +140,7 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/contacts", labelKey: "contacts", icon: Users },
       { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
+      { href: "/issues", labelKey: "issues", icon: ClipboardList },
     ],
   },
   {

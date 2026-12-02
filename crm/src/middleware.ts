@@ -114,6 +114,7 @@ export async function middleware(request: NextRequest) {
     '/flows',
     '/inbox',
     '/issues',
+    '/leads',
     '/notifications',
     '/ops',
     '/pipelines',

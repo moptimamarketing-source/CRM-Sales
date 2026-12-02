@@ -259,7 +259,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one CRM PTMO Operation Dept user.',
+            'This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one CRM PTMO Sales Dept user.',
         },
         { status: 409 }
       )
