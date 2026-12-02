@@ -1,0 +1,381 @@
+PTMO CRM
+Copyright (C) 2026 Minda Optima (PTMO)
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License, version 3 only
+(AGPL-3.0-only), as published by the Free Software Foundation. See LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+Source code
+-----------
+Every user of a running PTMO CRM can download the complete corresponding
+source of that running version at the path /kod-sumber (for example
+https://crm.contoh.test/kod-sumber). The archive is generated from the git
+commit that was built. Secrets, environment files and databases are not part
+of the source and are never included.
+
+Upstream and third-party code
+-----------------------------
+
+1. wacrm
+   Copyright (c) 2026 Arnas Donauskas
+   License: MIT. Full text: LICENSES/MIT-wacrm.txt
+   This project started from wacrm. The MIT notice and permission notice are
+   kept as required. The combined work is distributed under AGPL-3.0-only.
+
+2. OpenKuasa
+   Copyright (C) the OpenKuasa contributors
+   Upstream: https://github.com/OpenKuasa/OpenKuasa
+   License: AGPL-3.0-only
+   Pinned revision: 316dd985fb6f4c0f377722c09985c3df4ff35434
+   Copied paths (upstream path -> path in this repository), with the date
+   each was copied:
+     2026-11-16  src/lib/crm/contacts.ts (CrmContact and CrmContactsResult
+                 types, formatDate, ownerNames, the contact mapping shape)
+                 -> src/lib/openkuasa/crm/types.ts,
+                    src/lib/openkuasa/crm/contacts-adapter.ts,
+                    src/lib/openkuasa/crm/contacts.ts
+     2026-11-16  src/lib/crm/follow-ups.ts (CrmFollowUp type)
+                 -> src/lib/openkuasa/crm/types.ts
+     2026-11-16  src/lib/crm/contact-filters.ts
+                 -> src/lib/openkuasa/crm/contact-filters.ts
+     2026-11-16  tests/crm-contact-filters.test.ts
+                 -> src/lib/openkuasa/crm/contact-filters.test.ts
+     2026-11-16  src/components/ui/button.tsx
+                 -> src/components/openkuasa/ui/button.tsx
+     2026-11-16  src/components/ui/checkbox.tsx
+                 -> src/components/openkuasa/ui/checkbox.tsx
+     2026-11-16  src/components/ui/dropdown-menu.tsx
+                 -> src/components/openkuasa/ui/dropdown-menu.tsx
+     2026-11-16  src/components/ui/input.tsx
+                 -> src/components/openkuasa/ui/input.tsx
+     2026-11-16  src/components/ui/label.tsx
+                 -> src/components/openkuasa/ui/label.tsx
+     2026-11-16  src/components/ui/table.tsx
+                 -> src/components/openkuasa/ui/table.tsx
+     2026-11-16  src/components/ui/animated-icon.tsx
+                 -> src/components/openkuasa/ui/animated-icon.tsx
+     2026-11-16  src/components/screen/screen-container.tsx
+                 -> src/components/openkuasa/bento/bento.tsx
+     2026-11-16  src/components/screen/page-header.tsx
+                 -> src/components/openkuasa/bento/bento.tsx
+     2026-11-16  src/components/bento/bento.tsx
+                 -> src/components/openkuasa/bento/bento.tsx
+     2026-11-16  src/components/crm/couldnt-load.tsx
+                 -> src/components/openkuasa/crm/couldnt-load.tsx
+     2026-11-16  src/screens/crm/contact-columns.ts
+                 -> src/screens/openkuasa/crm/contact-columns.ts
+     2026-11-16  src/screens/crm/crm-form.ts
+                 -> src/screens/openkuasa/crm/crm-form.ts
+     2026-11-16  src/lib/crm/form-state.ts
+                 -> src/screens/openkuasa/crm/crm-form.ts
+     2026-11-16  src/screens/crm/contact-toolbar.tsx
+                 -> src/screens/openkuasa/crm/contact-toolbar.tsx
+     2026-11-16  src/screens/crm/contact-parts.tsx
+                 -> src/screens/openkuasa/crm/contact-parts.tsx
+     2026-11-16  src/screens/reach/contacts.tsx
+                 -> src/screens/openkuasa/reach/contacts.tsx
+     2026-11-16  src/screens/crm/contacts-page.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/contacts/page.tsx
+     2026-11-16  src/app/layout.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/contacts/layout.tsx
+     2026-11-16  src/app/globals.css
+                 -> src/app/(dashboard)/preview/openkuasa/contacts/theme.css
+     2026-11-16  src/lib/crm/form-state.ts and src/lib/crm/notes.ts (types)
+                 -> src/lib/openkuasa/crm/types.ts
+     2026-11-16  src/lib/crm/contacts.ts (parseTags, form validation idea),
+                 src/lib/crm/import.ts (payload shape, limits, plan idea)
+                 -> src/lib/openkuasa/crm/contact-writes.ts
+     2026-11-16  src/lib/crm/run-write.ts
+                 -> src/app/(dashboard)/preview/openkuasa/contacts/actions.ts
+     2026-11-16  src/screens/crm/contact-import.tsx
+                 -> src/screens/openkuasa/crm/contact-import.tsx
+     2026-11-16  src/lib/crm/import.ts (browser CSV and mapping helpers)
+                 -> src/screens/openkuasa/crm/contact-import-preview.ts
+     2026-11-16  src/lib/crm/contacts.ts (form, tag, status and score validation)
+                 -> src/screens/openkuasa/crm/contact-import-preview.ts
+     2026-11-16  src/components/crm/record-notes.tsx
+                 -> src/components/openkuasa/crm/record-notes.tsx
+     2026-11-16  src/lib/crm/deal-stats.ts (klDay and formatDay helpers)
+                 -> src/components/openkuasa/crm/record-notes.tsx
+     2026-11-16  src/lib/crm/follow-ups.ts
+                 -> src/lib/openkuasa/crm/follow-ups.ts
+     2026-11-16  src/lib/crm/contacts.ts (STATUS_LABELS, normalizeStatus,
+                 normalizeScore)
+                 -> src/lib/openkuasa/crm/contacts-adapter.ts,
+                    src/lib/openkuasa/crm/contact-writes.ts
+     2026-11-16  src/lib/crm/deals.ts and src/lib/crm/pipelines.ts (types,
+                 labels, display helpers, stageStatusPatch)
+                 -> src/lib/openkuasa/crm/deals.ts
+     2026-11-16  src/lib/crm/deal-filters.ts, deal-board.ts, deal-stats.ts
+                 -> src/lib/openkuasa/crm/deal-filters.ts, deal-board.ts,
+                    deal-stats.ts
+     2026-11-16  src/lib/crm/deals.ts and src/lib/crm/pipelines.ts (form
+                 parsing, deal / pipeline / stage writes, messages)
+                 -> src/lib/openkuasa/crm/deal-writes.ts
+     2026-11-16  src/lib/crm/run-write.ts
+                 -> src/app/(dashboard)/preview/openkuasa/deals/actions.ts
+     2026-11-16  tests/crm-deal-filters.test.ts, crm-deal-board.test.ts,
+                 crm-deal-stats.test.ts
+                 -> src/lib/openkuasa/crm/deal-*.test.ts
+     2026-11-16  src/screens/crm/deal-board.tsx
+                 -> src/screens/openkuasa/crm/deal-board.tsx
+     2026-11-16  src/screens/crm/deal-parts.tsx
+                 -> src/screens/openkuasa/crm/deal-parts.tsx
+     2026-11-16  src/screens/crm/deal-pipelines.tsx
+                 -> src/screens/openkuasa/crm/deal-pipelines.tsx
+     2026-11-16  src/screens/crm/deal-stages.tsx
+                 -> src/screens/openkuasa/crm/deal-stages.tsx
+     2026-11-16  src/screens/crm/deal-report.tsx
+                 -> src/screens/openkuasa/crm/deal-report.tsx
+     2026-11-16  src/screens/crm/deal-toolbar.tsx
+                 -> src/screens/openkuasa/crm/deal-toolbar.tsx
+     2026-11-16  src/screens/crm/deals.tsx
+                 -> src/screens/openkuasa/crm/deals.tsx
+     2026-11-16  src/lib/crm/form-state.ts
+                 -> src/screens/openkuasa/crm/deal-form-types.ts
+     2026-11-16  src/lib/crm/pipelines.ts
+                 -> src/screens/openkuasa/crm/deal-form-helpers.ts
+     2026-11-16  src/lib/crm/deals.ts
+                 -> src/screens/openkuasa/crm/deal-form-helpers.ts
+     2026-11-16  src/lib/crm/contacts.ts
+                 -> src/screens/openkuasa/crm/deal-form-helpers.ts
+     2026-11-16  src/lib/crm/settings.ts
+                 -> src/screens/openkuasa/crm/deal-form-helpers.ts
+     2026-11-16  src/components/ui/chart.tsx
+                 -> src/components/openkuasa/ui/chart.tsx
+     2026-11-16  src/components/ui/select.tsx
+                 -> src/components/openkuasa/ui/select.tsx
+     2026-11-16  src/components/ui/live-dot.tsx
+                 -> src/components/openkuasa/ui/live-dot.tsx
+     2026-11-16  src/components/ui/chart-style.ts
+                 -> src/components/openkuasa/ui/chart-style.ts
+     2026-11-16  src/components/charts/keys.ts
+                 -> src/components/openkuasa/charts/keys.ts
+     2026-11-16  src/components/charts/index.tsx
+                 -> src/components/openkuasa/charts/index.tsx
+     2026-11-16  src/screens/crm/deals-page.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/deals/page.tsx
+     2026-11-16  src/lib/crm/overview.ts -> src/lib/openkuasa/crm/overview.ts
+     2026-11-16  tests/crm-overview.test.ts -> src/lib/openkuasa/crm/overview.test.ts
+     2026-11-16  supabase/migrations/20261115090000_kasturi_settings.sql
+                 (crm_settings, lost-reason rule)
+                 -> supabase/migrations/053_deal_fields_and_crm_settings.sql
+     2026-11-16  src/screens/crm/assistant.tsx
+                 -> src/screens/openkuasa/crm/overview.tsx
+     2026-11-16  src/screens/crm/assistant.tsx (overview loading)
+                 -> src/app/(dashboard)/preview/openkuasa/overview/page.tsx
+     2026-11-16  src/components/app/secondary-nav.tsx
+                 -> src/components/openkuasa/crm/preview-nav.tsx
+     2026-11-16  src/screens/crm/settings-view.tsx
+                 -> src/screens/openkuasa/crm/settings.tsx
+     2026-11-16  src/components/settings/workspace-card.tsx
+                 -> src/components/openkuasa/settings/workspace-card.tsx
+     2026-11-16  src/screens/crm/settings-page.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/settings/page.tsx
+     2026-11-16  src/lib/crm/broadcasts.ts, broadcast-send.ts, email-key.ts,
+                 email-provider.ts, unsubscribe.ts; src/lib/ai/key-crypto.ts
+                 -> src/lib/openkuasa/crm/ (same names)
+     2026-11-16  tests/crm-broadcasts.test.ts, crm-broadcast-send.test.ts,
+                 crm-email-key.test.ts, ai-key-crypto.test.ts
+                 -> src/lib/openkuasa/crm/*.ok.test.ts
+     2026-11-16  src/screens/crm/broadcasts-page.tsx (server actions),
+                 src/lib/reach/form-submissions.ts (originFromHeaders)
+                 -> src/app/(dashboard)/preview/openkuasa/broadcasts/actions.ts
+     2026-11-16  src/app/u/[token]/actions.ts, one-click/route.ts
+                 -> src/app/u/[token]/ (same names)
+     2026-11-16  supabase/migrations/20261105090000_kasturi_broadcasts.sql,
+                 20261106093000_kasturi_broadcast_email.sql,
+                 20261109090000_kasturi_broadcast_resume.sql,
+                 20261110090000_kasturi_automations.sql
+                 -> supabase/migrations/054_openkuasa_broadcasts_and_automations.sql
+     2026-11-16  src/lib/crm/automations.ts, tests/crm-automations.test.ts
+                 -> src/lib/openkuasa/crm/automations.ts, automations.ok.test.ts
+     2026-11-16  src/screens/crm/automations-page.tsx (server actions)
+                 -> src/app/(dashboard)/preview/openkuasa/automations/actions.ts
+     2026-11-16  src/screens/crm/broadcasts-view.tsx
+                 -> src/screens/openkuasa/crm/broadcasts.tsx
+     2026-11-16  src/lib/crm/broadcasts.ts (browser audience, CSV and display helpers)
+                 -> src/screens/openkuasa/crm/broadcast-preview.ts
+     2026-11-16  src/screens/crm/broadcasts-page.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/broadcasts/page.tsx
+     2026-11-16  src/screens/crm/automations-view.tsx
+                 -> src/screens/openkuasa/crm/automations.tsx
+     2026-11-16  src/lib/crm/automations.ts (browser choices and display helpers)
+                 -> src/screens/openkuasa/crm/automation-preview.ts
+     2026-11-16  src/screens/crm/automations-page.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/automations/page.tsx
+     2026-11-16  src/components/ui/textarea.tsx
+                 -> src/components/openkuasa/ui/textarea.tsx
+     2026-11-16  src/components/reach/public-form-shell.tsx
+                 -> src/components/openkuasa/reach/public-form-shell.tsx
+     2026-11-16  src/app/u/[token]/page.tsx
+                 -> src/app/u/[token]/page.tsx
+     2026-11-16  src/app/u/[token]/unsubscribe-form.tsx
+                 -> src/app/u/[token]/unsubscribe-form.tsx
+     2026-11-16  src/app/u/[token]/not-found.tsx
+                 -> src/app/u/[token]/not-found.tsx
+     2026-11-16  src/app/layout.tsx (public fonts)
+                 -> src/app/u/[token]/layout.tsx
+     2026-11-16  src/lib/reach/types.ts, forms.ts, form-submissions.ts,
+                 public-forms.ts, form-views.ts, supabase.ts (appointments,
+                 forms, submissions), capabilities.ts (appointment and form
+                 writes) -> src/lib/openkuasa/reach/ (types, forms,
+                 form-submissions, public-forms, data, writes)
+     2026-11-16  tests/reach-forms.test.ts, reach-form-submissions.test.ts,
+                 reach-forms-capabilities.test.ts,
+                 reach-appointment-capabilities.test.ts
+                 -> src/lib/openkuasa/reach/*.ok.test.ts
+     2026-11-16  src/lib/crm/calendar.ts, tests/crm-calendar.test.ts
+                 -> src/lib/openkuasa/crm/calendar.ts, calendar.ok.test.ts
+     2026-11-16  src/app/(app)/reach/actions.ts (form, submission and
+                 appointment actions)
+                 -> src/app/(dashboard)/preview/openkuasa/lead-forms/actions.ts
+     2026-11-16  src/app/f/[formId]/actions.ts -> src/app/f/[formId]/actions.ts
+     2026-11-16  supabase/migrations/20261011090000_reach_foundation.sql
+                 (appointments), 20261011120000_reach_forms.sql,
+                 20261012110000_reach_form_submissions.sql,
+                 20261012150000_reach_appointments_writes.sql,
+                 20261124130000_kasturi_form_consent.sql
+                 -> supabase/migrations/055_openkuasa_lead_forms_and_appointments.sql
+     2026-11-16  src/screens/reach/lead-forms.tsx
+                 -> src/screens/openkuasa/reach/lead-forms.tsx
+     2026-11-16  src/screens/reach/lead-forms.tsx (live loading)
+                 -> src/app/(dashboard)/preview/openkuasa/lead-forms/page.tsx
+     2026-11-16  src/components/reach/lead-forms-view.tsx
+                 -> src/components/openkuasa/reach/lead-forms-view.tsx
+     2026-11-16  src/screens/reach/appointments.tsx
+                 -> src/screens/openkuasa/reach/appointments.tsx
+     2026-11-16  src/screens/reach/appointments.tsx (live loading)
+                 -> src/app/(dashboard)/preview/openkuasa/appointments/page.tsx
+     2026-11-16  src/components/reach/appointments-table.tsx
+                 -> src/components/openkuasa/reach/appointments-table.tsx
+     2026-11-16  src/screens/crm/calendar-page.tsx
+                 -> src/screens/openkuasa/crm/calendar-page.tsx
+     2026-11-16  src/screens/crm/calendar-page.tsx (live loading)
+                 -> src/app/(dashboard)/preview/openkuasa/calendar/page.tsx
+     2026-11-16  src/screens/crm/calendar.tsx (unused sample reference)
+                 -> src/screens/openkuasa/crm/calendar.tsx
+     2026-11-16  src/app/f/[formId]/page.tsx
+                 -> src/app/f/[formId]/page.tsx
+     2026-11-16  src/app/f/[formId]/not-found.tsx
+                 -> src/app/f/[formId]/not-found.tsx
+     2026-11-16  src/components/reach/public-lead-form.tsx
+                 -> src/components/openkuasa/reach/public-lead-form.tsx
+     2026-11-16  src/lib/finance/ (allocation-form, bill-form, bill-math, bills,
+                 contacts, credit-note-form, credit-notes, csv, currencies,
+                 document-currency, document-currency-input, document-form,
+                 document-lines, einvoice-fields, format, fx-dates, fx-rates,
+                 fx-settlement, invoice-form, invoices, money, movement-rate,
+                 payment-form, products, quotation-form, quotations,
+                 refund-form, refunds, result, sales-followon-views,
+                 sales-views, sst-rate, sst, view-helpers)
+                 -> src/lib/openkuasa/finance/ (same names)
+     2026-11-16  src/lib/crm/billings.ts, invoice-links.ts
+                 -> src/lib/openkuasa/crm/billings.ts, invoice-links.ts
+     2026-11-16  tests/finance-*.test.ts, crm-billings.test.ts,
+                 crm-invoice-links.test.ts, tests/setup/fake-finance.ts,
+                 tests/helpers/invoice-rows.ts, bill-rows.ts
+                 -> src/lib/openkuasa/finance/__ok__/
+     2026-11-16  src/app/(app)/finance/actions.ts (sales actions)
+                 -> src/app/(dashboard)/preview/openkuasa/sales/actions.ts
+     2026-11-16  supabase/migrations/2026101*–2026112*_bendahara_*.sql (sales
+                 documents, guards, numbering, views; no ledger)
+                 -> supabase/migrations/056_openkuasa_sales_documents.sql
+     2026-11-16  supabase/migrations/20261102083000_kasturi_invoice_links.sql
+                 -> supabase/migrations/057_openkuasa_invoice_links.sql
+     2026-11-16  src/components/finance/products-view.tsx
+                 -> src/components/openkuasa/finance/products-view.tsx
+     2026-11-16  src/components/finance/contacts-view.tsx
+                 -> src/components/openkuasa/finance/contacts-view.tsx
+     2026-11-16  src/components/finance/quotations-view.tsx
+                 -> src/components/openkuasa/finance/quotations-view.tsx
+     2026-11-16  src/components/finance/invoices-view.tsx
+                 -> src/components/openkuasa/finance/invoices-view.tsx
+     2026-11-16  src/components/finance/credit-notes-view.tsx
+                 -> src/components/openkuasa/finance/credit-notes-view.tsx
+     2026-11-16  src/components/finance/payments-in-view.tsx
+                 -> src/components/openkuasa/finance/payments-in-view.tsx
+     2026-11-16  src/components/finance/refunds-view.tsx
+                 -> src/components/openkuasa/finance/refunds-view.tsx
+     2026-11-16  src/components/finance/confirm-row.tsx
+                 -> src/components/openkuasa/finance/confirm-row.tsx
+     2026-11-16  src/components/finance/row-menu.tsx
+                 -> src/components/openkuasa/finance/row-menu.tsx
+     2026-11-16  src/components/finance/use-finance-action.ts
+                 -> src/components/openkuasa/finance/use-finance-action.ts
+     2026-11-16  src/components/finance/download-csv.ts
+                 -> src/components/openkuasa/finance/download-csv.ts
+     2026-11-16  src/components/finance/quotation-form-card.tsx
+                 -> src/components/openkuasa/finance/quotation-form-card.tsx
+     2026-11-16  src/components/finance/allocation-form-card.tsx
+                 -> src/components/openkuasa/finance/allocation-form-card.tsx
+     2026-11-16  src/components/finance/credit-note-form-card.tsx
+                 -> src/components/openkuasa/finance/credit-note-form-card.tsx
+     2026-11-16  src/components/finance/invoice-form-card.tsx
+                 -> src/components/openkuasa/finance/invoice-form-card.tsx
+     2026-11-16  src/components/finance/receipt-form-card.tsx
+                 -> src/components/openkuasa/finance/receipt-form-card.tsx
+     2026-11-16  src/components/finance/refund-form-card.tsx
+                 -> src/components/openkuasa/finance/refund-form-card.tsx
+     2026-11-16  src/components/finance/saved-note-card.tsx
+                 -> src/components/openkuasa/finance/saved-note-card.tsx
+     2026-11-16  src/components/finance/document-form-card.tsx
+                 -> src/components/openkuasa/finance/document-form-card.tsx
+     2026-11-16  src/components/finance/order-notes.tsx
+                 -> src/components/openkuasa/finance/order-notes.tsx
+     2026-11-16  src/components/finance/line-items-editor.tsx
+                 -> src/components/openkuasa/finance/line-items-editor.tsx
+     2026-11-16  src/components/screen/table-filter.tsx
+                 -> src/components/openkuasa/screen/table-filter.tsx
+     2026-11-16  src/components/ui/badge.tsx
+                 -> src/components/openkuasa/ui/badge.tsx
+     2026-11-16  src/components/finance/movement-rate-fields.tsx
+                 -> src/components/openkuasa/finance/account-label.ts
+     2026-11-16  src/lib/finance/receipt-form.ts
+                 -> src/components/openkuasa/finance/receipt-form.ts
+     2026-11-16  src/screens/finance/products.tsx
+                 -> src/screens/openkuasa/finance/products.tsx
+     2026-11-16  src/screens/finance/customers-suppliers.tsx
+                 -> src/screens/openkuasa/finance/customers-suppliers.tsx
+     2026-11-16  src/screens/finance/quotations.tsx
+                 -> src/screens/openkuasa/finance/quotations.tsx
+     2026-11-16  src/screens/finance/invoices.tsx
+                 -> src/screens/openkuasa/finance/invoices.tsx
+     2026-11-16  src/screens/finance/credit-notes.tsx
+                 -> src/screens/openkuasa/finance/credit-notes.tsx
+     2026-11-16  src/screens/finance/payments-in.tsx
+                 -> src/screens/openkuasa/finance/payments-in.tsx
+     2026-11-16  src/screens/finance/refunds.tsx
+                 -> src/screens/openkuasa/finance/refunds.tsx
+     2026-11-16  src/screens/crm/billings-page.tsx
+                 -> src/screens/openkuasa/crm/billings.tsx
+     2026-11-16  src/screens/finance/products.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/products/page.tsx
+     2026-11-16  src/screens/finance/customers-suppliers.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/customers/page.tsx
+     2026-11-16  src/screens/finance/quotations.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/quotations/page.tsx
+     2026-11-16  src/screens/finance/invoices.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/invoices/page.tsx
+     2026-11-16  src/screens/finance/credit-notes.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/credit-notes/page.tsx
+     2026-11-16  src/screens/finance/payments-in.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/payments-in/page.tsx
+     2026-11-16  src/screens/finance/refunds.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/refunds/page.tsx
+     2026-11-16  src/screens/crm/billings-page.tsx
+                 -> src/app/(dashboard)/preview/openkuasa/billings/page.tsx
+
+   This list is extended in the same commit that copies a file.
+   Each copied file keeps its upstream notices and carries a header line
+   "Modified for PTMO CRM on YYYY-MM-DD" describing the change.
+
+Trademarks
+----------
+The OpenKuasa name, logo and product codenames are not used in this
+product's user interface. The licenses above grant no trademark rights.

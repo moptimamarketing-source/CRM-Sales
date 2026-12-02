@@ -1,0 +1,55 @@
+# Supabase CLI configuration — LOCAL DEVELOPMENT ONLY.
+#
+# This project_id and port range are deliberately different from every
+# other Supabase stack on the machine, so `supabase start` here never
+# touches another project's containers or data.
+#
+# Nothing in this file points at a hosted project. Do NOT run
+# `supabase link`, `supabase db push` or anything else against a remote
+# project from this copy.
+
+project_id = "crm-intern-contoh"
+
+[api]
+port = 56321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 56322
+shadow_port = 56320
+major_version = 17
+
+[db.pooler]
+enabled = false
+port = 56329
+pool_mode = "transaction"
+
+[studio]
+enabled = true
+port = 56323
+api_url = "http://127.0.0.1:56321"
+
+[inbucket]
+enabled = true
+port = 56324
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = false
+enable_confirmations = false
+
+[analytics]
+enabled = false

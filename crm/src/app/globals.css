@@ -1,0 +1,405 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The mode lives on `html[data-mode]` (set by layout.tsx before hydration
+   and by themes.ts thereafter). This variant previously keyed off a `.dark`
+   class that nothing in the app ever adds, so every `dark:` utility in the
+   codebase was inert and dark-mode users were served light-mode values.
+   Verified in the browser: flipping data-mode changed nothing; only adding
+   `.dark` by hand did. */
+@custom-variant dark (&:is([data-mode="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  /* Status colours. Unlike the accent, these are NOT a brand choice —
+   * they mean the same thing under every accent and only have to stay
+   * readable, so they live in the MODE blocks rather than the ACCENT
+   * ones. Used the way shadcn already uses --destructive: `text-x` on a
+   * plain surface, `bg-x/10 text-x` for a tinted block, `border-x/40`
+   * for its edge. */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Secondary card surface (tile / hover backgrounds) and the accent
+   * extras the Settings redesign leans on. The raw --primary-* vars
+   * already exist per-accent below; these mappings expose them (and
+   * --card-2) as Tailwind utilities: bg-card-2, bg-primary-soft,
+   * bg-primary-soft-2, hover:bg-primary-hover. */
+  --color-card-2: var(--card-2);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-2: var(--primary-soft-2);
+  /* The brand blue when it has to be READ rather than filled with.
+   * --primary is a fill: it sits under near-white on every button and
+   * measures 4.81 there, so it has to stay dark. As text it fails on
+   * every ordinary surface in dark mode — 3.91 on card and popover,
+   * 3.59 on muted — and making --primary itself mode-aware cannot fix
+   * that, because the button wants it darker at exactly the moment the
+   * text wants it lighter.
+   *
+   * So this is the same hue, moved in lightness per mode, and it is the
+   * ONLY thing text-* and icons should use. It started life named
+   * -on-soft, for tinted surfaces; it was renamed once it turned out to
+   * be the answer on plain ones too. A token named after one surface
+   * gets missed when someone searches for the other, which is how
+   * bg-primary/10 text-primary survived five contrast rounds. */
+  --color-primary-readable: var(--primary-readable);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ============================================================
+ * THEMING — two orthogonal dimensions
+ *
+ *   1. MODE   (light / dark)  → neutral surfaces. Selected with
+ *      `document.documentElement.dataset.mode`. Defaults to dark.
+ *   2. ACCENT (ptmo / violet / …) → the primary color only. Selected
+ *      with `document.documentElement.dataset.theme`.
+ *
+ * The two compose: any accent works in either mode. Neutral
+ * tokens (background / card / border / muted / sidebar surfaces /
+ * neutral charts / radius) live in the MODE blocks below; accent
+ * tokens (--primary*, --ring, --chart-1, --sidebar-primary*,
+ * --sidebar-ring) live in the ACCENT blocks. They set disjoint
+ * variables, so cascade order between them doesn't matter.
+ *
+ * `:root` carries the dark-mode + PTMO defaults so a visitor
+ * renders correctly before JS runs; the boot script in
+ * layout.tsx replays the saved mode + accent before first paint.
+ *
+ * The three `--primary-*` extras (hover / soft / soft-2) feed
+ * hovered primary buttons and tinted-primary surfaces (sidebar
+ * active pill, validation badges).
+ *
+ * Token shapes came from a design handoff at project/Color Themes.html.
+ * That file NO LONGER EXISTS — not on disk, not in any worktree, and not
+ * anywhere in git history. Searched 14 Sep 2026 after this comment sent
+ * someone looking for it.
+ *
+ * So there is no second place to change, and no reference to check a
+ * value against. Every accent value outside ptmo has since been chosen
+ * by measurement alone — see the --primary-readable block below. If the
+ * handoff ever comes back, reconcile against it; until then, measure.
+ * ============================================================ */
+
+/* ---- MODE: neutral surfaces ---- */
+
+:root,
+html[data-mode="dark"] {
+  --background: oklch(0.13 0.01 260);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.18 0.01 260);
+  --card-2: oklch(0.205 0.01 260);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.18 0.01 260);
+  --popover-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.22 0.01 260);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.22 0.01 260);
+  --muted-foreground: oklch(0.65 0.01 260);
+  --accent: oklch(0.22 0.01 260);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.70 0.19 27);
+  --success: oklch(0.78 0.14 162);
+  --warning: oklch(0.80 0.13 65);
+  --info: oklch(0.75 0.14 254);
+  --border: oklch(0.28 0.01 260);
+  --input: oklch(0.28 0.01 260);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.16 0.01 260);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0.01 260);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.28 0.01 260);
+}
+
+html[data-mode="light"] {
+  --background: oklch(0.99 0.002 260);
+  --foreground: oklch(0.21 0.01 260);
+  --card: oklch(1 0 0);
+  --card-2: oklch(0.985 0.002 260);
+  --card-foreground: oklch(0.21 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.01 260);
+  --secondary: oklch(0.967 0.003 260);
+  --secondary-foreground: oklch(0.25 0.01 260);
+  --muted: oklch(0.967 0.003 260);
+  --muted-foreground: oklch(0.52 0.015 260);
+  --accent: oklch(0.96 0.004 260);
+  --accent-foreground: oklch(0.25 0.01 260);
+  --destructive: oklch(0.52 0.22 27);
+  --success: oklch(0.50 0.13 162);
+  --warning: oklch(0.48 0.11 65);
+  --info: oklch(0.50 0.17 254);
+  --border: oklch(0.922 0.004 260);
+  --input: oklch(0.922 0.004 260);
+  --chart-2: oklch(0.6 0.1 260);
+  --chart-3: oklch(0.7 0.06 260);
+  --chart-4: oklch(0.8 0.04 260);
+  --chart-5: oklch(0.87 0.03 260);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0.002 260);
+  --sidebar-foreground: oklch(0.21 0.01 260);
+  --sidebar-accent: oklch(0.96 0.004 260);
+  --sidebar-accent-foreground: oklch(0.25 0.01 260);
+  --sidebar-border: oklch(0.922 0.004 260);
+}
+
+/* ---- ACCENT: primary color ---- */
+
+/* PTMO — the product accent. `:root` carries it so the first paint,
+ * before the boot script applies a saved choice, is already on brand.
+ *
+ * Brand blues come from the Minda Optima logo and are used sparingly:
+ * primary for actions and the active nav item, soft-blue for selected
+ * surfaces, and a run of lighter blues for chart series. Operational
+ * status colours (green / amber / red) are NOT part of this palette on
+ * purpose — they stay Tailwind's so "late" never reads as "brand".
+ */
+:root,
+html[data-theme="ptmo"] {
+  --primary: #0a77bb;
+  --primary-foreground: #ffffff;
+  --primary-hover: #08639b;
+  --primary-soft: color-mix(in srgb, #0a77bb 14%, transparent);
+  --primary-soft-2: color-mix(in srgb, #0a77bb 26%, transparent);
+  --primary-readable: #5aaee0;
+  --ring: #0a77bb;
+  --chart-1: #0a77bb;
+  --chart-2: #4fa3dc;
+  --chart-3: #8cc6ea;
+  --chart-4: #bbddf3;
+  --chart-5: #dcedf9;
+  --sidebar-primary: #0a77bb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #0a77bb;
+}
+
+/* PTMO light surfaces. Scoped to light mode so dark mode keeps its
+ * neutral slate — a pale blue page on a dark UI would be wrong. The
+ * page ground is a very soft blue-white (not flat white), cards stay
+ * white with a blue-grey hairline, and the selected sidebar item is
+ * the exact soft blue from the brand sheet. */
+html[data-theme="ptmo"][data-mode="light"] {
+  --background: #f4f8fc;
+  --card: #ffffff;
+  --card-2: #f7fafd;
+  --secondary: #eef4f9;
+  --muted: #eef4f9;
+  --accent: #eef4f9;
+  --border: #d9e4ef;
+  --input: #d9e4ef;
+  --primary-soft: #e8f3fb;
+  --primary-soft-2: #d3e6f5;
+  --primary-readable: #065a8e;
+  --sidebar: #fafcfe;
+  --sidebar-accent: #e8f3fb;
+  --sidebar-border: #d9e4ef;
+}
+
+html[data-theme="violet"] {
+  --primary: oklch(0.526 0.247 293);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: oklch(0.6 0.22 293);
+  --primary-soft: oklch(0.526 0.247 293 / 0.12);
+  --primary-soft-2: oklch(0.526 0.247 293 / 0.2);
+  --primary-readable: oklch(0.70 0.18 293);
+  --ring: oklch(0.526 0.247 293);
+  --chart-1: oklch(0.526 0.247 293);
+  --sidebar-primary: oklch(0.526 0.247 293);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.526 0.247 293);
+}
+
+html[data-theme="violet"][data-mode="light"] {
+  --primary-readable: oklch(0.44 0.24 293);
+}
+
+html[data-theme="emerald"] {
+  --primary: oklch(0.62 0.16 162);
+  --primary-foreground: oklch(0.16 0.02 162);
+  --primary-hover: oklch(0.68 0.15 162);
+  --primary-soft: oklch(0.62 0.16 162 / 0.12);
+  --primary-soft-2: oklch(0.62 0.16 162 / 0.22);
+  --primary-readable: oklch(0.72 0.15 162);
+  --ring: oklch(0.62 0.16 162);
+  --chart-1: oklch(0.62 0.16 162);
+  --chart-2: oklch(0.7 0.14 195);
+  --sidebar-primary: oklch(0.62 0.16 162);
+  --sidebar-primary-foreground: oklch(0.16 0.02 162);
+  --sidebar-ring: oklch(0.62 0.16 162);
+}
+
+html[data-theme="emerald"][data-mode="light"] {
+  --primary-readable: oklch(0.45 0.14 162);
+}
+
+html[data-theme="cobalt"] {
+  --primary: oklch(0.585 0.2 254);
+  --primary-foreground: oklch(0.13 0.02 254);
+  --primary-hover: oklch(0.66 0.18 254);
+  --primary-soft: oklch(0.585 0.2 254 / 0.12);
+  --primary-soft-2: oklch(0.585 0.2 254 / 0.22);
+  --primary-readable: oklch(0.70 0.16 254);
+  --ring: oklch(0.585 0.2 254);
+  --chart-1: oklch(0.585 0.2 254);
+  --chart-2: oklch(0.7 0.15 220);
+  --sidebar-primary: oklch(0.585 0.2 254);
+  --sidebar-primary-foreground: oklch(0.13 0.02 254);
+  --sidebar-ring: oklch(0.585 0.2 254);
+}
+
+html[data-theme="cobalt"][data-mode="light"] {
+  --primary-readable: oklch(0.47 0.19 254);
+}
+
+html[data-theme="amber"] {
+  --primary: oklch(0.745 0.16 65);
+  --primary-foreground: oklch(0.18 0.03 65);
+  --primary-hover: oklch(0.8 0.15 65);
+  --primary-soft: oklch(0.745 0.16 65 / 0.12);
+  --primary-soft-2: oklch(0.745 0.16 65 / 0.22);
+  --primary-readable: oklch(0.80 0.15 65);
+  --ring: oklch(0.745 0.16 65);
+  --chart-1: oklch(0.745 0.16 65);
+  --chart-2: oklch(0.7 0.15 35);
+  --sidebar-primary: oklch(0.745 0.16 65);
+  --sidebar-primary-foreground: oklch(0.18 0.03 65);
+  --sidebar-ring: oklch(0.745 0.16 65);
+}
+
+html[data-theme="amber"][data-mode="light"] {
+  --primary-readable: oklch(0.48 0.12 65);
+}
+
+html[data-theme="rose"] {
+  --primary: oklch(0.645 0.22 16);
+  --primary-foreground: oklch(0.16 0.02 16);
+  --primary-hover: oklch(0.71 0.2 16);
+  --primary-soft: oklch(0.645 0.22 16 / 0.12);
+  --primary-soft-2: oklch(0.645 0.22 16 / 0.22);
+  --primary-readable: oklch(0.71 0.19 16);
+  --ring: oklch(0.645 0.22 16);
+  --chart-1: oklch(0.645 0.22 16);
+  --chart-2: oklch(0.7 0.18 340);
+  --sidebar-primary: oklch(0.645 0.22 16);
+  --sidebar-primary-foreground: oklch(0.16 0.02 16);
+  --sidebar-ring: oklch(0.645 0.22 16);
+}
+
+html[data-theme="rose"][data-mode="light"] {
+  --primary-readable: oklch(0.49 0.21 16);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    /* Crisper stems for an interface that is mostly small text on a
+       light ground — without this Inter renders slightly heavier and
+       muddier on macOS than the weights we actually picked. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typographic scale for the app chrome.
+     One family (Inter, via --font-sans) across the whole product: the
+     hierarchy comes from weight, size and tracking rather than a second
+     typeface. Headings tighten as they grow — that is what stops large
+     text reading loose — while body copy keeps default tracking so long
+     paragraphs stay readable. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-foreground;
+    text-wrap: balance;
+  }
+  h1 {
+    @apply text-2xl font-semibold leading-tight tracking-tight sm:text-3xl;
+  }
+  h2 {
+    @apply text-xl font-semibold leading-tight tracking-tight sm:text-2xl;
+  }
+  h3 {
+    @apply text-base font-semibold leading-snug tracking-tight sm:text-lg;
+  }
+  h4 {
+    @apply text-sm font-semibold leading-snug;
+  }
+
+  /* Figures line up in columns — response times, message counts and
+     every other operational number the team scans down a list. */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* Respect the OS "reduce motion" setting.
+   The app leans on motion in a few places that repeat forever — the
+   inbox unread ping in the sidebar, skeleton pulses, the spinners on
+   every fetch — and a looping animation is exactly what triggers
+   vestibular discomfort. We collapse duration rather than removing
+   the rules: transitions still *settle*, they just do it in one
+   frame, so nothing that depends on a transitionend breaks.
+
+   `!important` is deliberate. Almost all of this motion comes from
+   utility classes on individual elements, which would otherwise win
+   on specificity over a bare selector here. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
