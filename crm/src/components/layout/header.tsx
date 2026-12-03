@@ -22,6 +22,7 @@ import { ZoneSwitcher } from "@/components/layout/zone-switcher";
 const pageTitles: Record<string, string> = {
   "/dashboard": "dashboard",
   "/inbox": "inbox",
+  "/leads": "leads",
   "/ops/unanswered": "ops",
   "/issues": "issues",
   "/calls": "calls",

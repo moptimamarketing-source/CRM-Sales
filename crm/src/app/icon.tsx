@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-// Favicon for CRM PTMO OPERATION DEPT.
+// Favicon for CRM PTMO SALES DEPT.
 //
 // Renders the official Minda Optima logo rather than a hand-drawn
 // stand-in. The square asset (`public/brand/minda-optima-mark.png`) is

@@ -22,11 +22,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "CRM PTMO OPERATION DEPT",
-    template: "%s — CRM PTMO OPERATION DEPT",
+    default: "CRM PTMO SALES DEPT",
+    template: "%s — CRM PTMO SALES DEPT",
   },
   description:
-    "CRM PTMO OPERATION DEPT — WhatsApp operations hub for Minda Optima centres.",
+    "CRM PTMO SALES DEPT — WhatsApp sales hub for Minda Optima.",
   robots: {
     index: false,
     follow: false,

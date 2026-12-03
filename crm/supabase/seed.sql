@@ -248,6 +248,62 @@ BEGIN
     SELECT 1 FROM public.issue_events e WHERE e.issue_id = t.issue_id
   );
 
+  -- ----------------------------------------------------------
+  -- 7. Lead Sales (pipeline + stage + lead + follow-up)
+  --    Senarai stage ialah ANDAIAN (draf Task 3), belum disahkan
+  --    team sales. Admin boleh ubah di Pipeline -> Tetapan.
+  -- ----------------------------------------------------------
+  IF NOT EXISTS (
+    SELECT 1 FROM public.pipelines WHERE account_id = v_account AND lower(name) = 'lead sales'
+  ) THEN
+    INSERT INTO public.pipelines (id, user_id, account_id, name)
+    VALUES ('50000000-0000-4000-8000-000000000001', v_owner, v_account, 'Lead Sales');
+
+    INSERT INTO public.pipeline_stages (id, pipeline_id, name, color, position)
+    VALUES
+      ('51000000-0000-4000-8000-000000000001', '50000000-0000-4000-8000-000000000001', 'Lead baru',            '#3b82f6', 0),
+      ('51000000-0000-4000-8000-000000000002', '50000000-0000-4000-8000-000000000001', 'Dah berbual',          '#06b6d4', 1),
+      ('51000000-0000-4000-8000-000000000003', '50000000-0000-4000-8000-000000000001', 'Info anak lengkap',    '#eab308', 2),
+      ('51000000-0000-4000-8000-000000000004', '50000000-0000-4000-8000-000000000001', 'Pakej diterangkan',    '#f97316', 3),
+      ('51000000-0000-4000-8000-000000000005', '50000000-0000-4000-8000-000000000001', 'Intro / TCE ditempah', '#8b5cf6', 4),
+      ('51000000-0000-4000-8000-000000000006', '50000000-0000-4000-8000-000000000001', 'Bayaran disahkan',     '#14b8a6', 5),
+      ('51000000-0000-4000-8000-000000000007', '50000000-0000-4000-8000-000000000001', 'Daftar',               '#22c55e', 6),
+      ('51000000-0000-4000-8000-000000000008', '50000000-0000-4000-8000-000000000001', 'Sejuk / tutup',        '#6b7280', 7);
+
+    -- deals.assigned_to merujuk profiles.id (002), bukan user_id.
+    INSERT INTO public.deals
+      (id, user_id, account_id, pipeline_id, stage_id, contact_id, conversation_id,
+       title, value, currency, assigned_to, created_at, updated_at)
+    VALUES
+      ('52000000-0000-4000-8000-000000000001', v_owner, v_account, '50000000-0000-4000-8000-000000000001',
+       '51000000-0000-4000-8000-000000000001', v_contact5, v_c5, 'Kavitha Contoh', 0, 'MYR',
+       NULL, now() - interval '26 hours', now() - interval '26 hours'),
+      ('52000000-0000-4000-8000-000000000002', v_owner, v_account, '50000000-0000-4000-8000-000000000001',
+       '51000000-0000-4000-8000-000000000002', v_contact1, v_c1, 'Nur Aina Contoh', 0, 'MYR',
+       NULL, now() - interval '2 days', now() - interval '2 days'),
+      ('52000000-0000-4000-8000-000000000003', v_owner, v_account, '50000000-0000-4000-8000-000000000001',
+       '51000000-0000-4000-8000-000000000003', v_contact2, v_c2, 'Ahmad Faiz Contoh', 0, 'MYR',
+       (SELECT id FROM public.profiles WHERE user_id = v_agent), now() - interval '3 days', now() - interval '8 hours'),
+      ('52000000-0000-4000-8000-000000000004', v_owner, v_account, '50000000-0000-4000-8000-000000000001',
+       '51000000-0000-4000-8000-000000000005', v_contact3, v_c3, 'Siti Mariam Contoh', 0, 'MYR',
+       (SELECT id FROM public.profiles WHERE user_id = v_agent), now() - interval '5 days', now() - interval '1 hour'),
+      ('52000000-0000-4000-8000-000000000005', v_owner, v_account, '50000000-0000-4000-8000-000000000001',
+       '51000000-0000-4000-8000-000000000007', v_contact4, v_c4, 'Lim Wei Contoh', 0, 'MYR',
+       (SELECT id FROM public.profiles WHERE user_id = v_owner), now() - interval '12 days', now() - interval '1 day'),
+      ('52000000-0000-4000-8000-000000000006', v_owner, v_account, '50000000-0000-4000-8000-000000000001',
+       '51000000-0000-4000-8000-000000000008', v_contact6, v_c6, 'Farid Contoh', 0, 'MYR',
+       NULL, now() - interval '20 days', now() - interval '5 days')
+    ON CONFLICT (id) DO NOTHING;
+
+    -- Follow-up: satu lewat, satu hari ini, satu akan datang.
+    INSERT INTO public.contact_follow_ups
+      (account_id, contact_id, title, due_at, owner_user_id, created_by)
+    VALUES
+      (v_account, v_contact1, 'Follow-up lead', now() - interval '3 hours', v_agent, v_owner),
+      (v_account, v_contact2, 'Follow-up lead', date_trunc('day', now()) + interval '20 hours', v_agent, v_agent),
+      (v_account, v_contact3, 'Follow-up lead', now() + interval '3 days', v_agent, v_agent);
+  END IF;
+
   RAISE NOTICE 'Seed selesai: % kenalan, % perbualan, % isu.',
     (SELECT count(*) FROM public.contacts WHERE account_id = v_account),
     (SELECT count(*) FROM public.conversations WHERE account_id = v_account),

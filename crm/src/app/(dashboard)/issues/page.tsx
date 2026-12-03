@@ -7,6 +7,7 @@ import { Search } from "lucide-react";
 
 import type { Issue, IssueCategory, IssueSeverity, IssueStatus } from "@/types";
 import { ISSUE_STATUSES } from "@/lib/issues/status";
+import { peopleByUserId, type PersonRow } from "@/lib/issues/people";
 import { relativeTime } from "@/lib/time/relative";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
@@ -93,7 +94,7 @@ export default function IssuesPage() {
         // labels, not the page, so it is not allowed to set loadError.
         const [c, p] = await Promise.all([
           supabase.from("centres").select("id,name"),
-          supabase.from("profiles").select("id,full_name,email"),
+          supabase.from("profiles").select("id,user_id,full_name,email"),
         ]);
         if (cancelled) return;
         setCentres(
@@ -101,14 +102,9 @@ export default function IssuesPage() {
             (c.data ?? []).map((row) => [row.id as string, row.name as string]),
           ),
         );
-        setPeople(
-          Object.fromEntries(
-            (p.data ?? []).map((row) => [
-              row.id as string,
-              (row.full_name as string | null) ?? (row.email as string),
-            ]),
-          ),
-        );
+        // Keyed by user_id: issues.assigned_to references
+        // profiles(user_id), not profiles.id (see lib/issues/people.ts).
+        setPeople(peopleByUserId((p.data ?? []) as PersonRow[]));
       } catch {
         if (!cancelled) setLoadError(tErrors("loadFailed"));
       } finally {

@@ -31,6 +31,7 @@ Tiada data sebenar digunakan.
 | Dashboard | `/dashboard` | BERFUNGSI | `src/app/(dashboard)/dashboard/`, `src/lib/dashboard/` |
 | Inbox | `/inbox` | BERFUNGSI (baca/tulis DB). **TIADA**: hantar/terima WhatsApp sebenar | `src/app/(dashboard)/inbox/`, `src/lib/whatsapp/` |
 | Belum Dibalas | `/ops/unanswered` | BERFUNGSI | `src/app/(dashboard)/ops/unanswered/`, `src/components/ops/unanswered-board.tsx`, `src/lib/ops/` |
+| Lead Sales (baru, 2 Dis) | `/leads` | BERFUNGSI tempatan: stage (pipeline "Lead Sales", boleh diubah), owner, follow-up | `src/app/(dashboard)/leads/`, `src/lib/leads/` |
 | Isu & Tindakan (senarai) | `/issues` | BERFUNGSI | `src/app/(dashboard)/issues/page.tsx` |
 | Isu & Tindakan (butiran) | `/issues/[id]` | BERFUNGSI | `src/app/(dashboard)/issues/[id]/`, `src/lib/issues/` |
 | Kenalan | `/contacts` | BERFUNGSI | `src/app/(dashboard)/contacts/`, `src/lib/contacts*` |
@@ -51,7 +52,7 @@ Tiada data sebenar digunakan.
 
 ## Masalah diketahui
 
-1. **Nama owner isu tidak terpapar.** Baris isu yang ada `assigned_to` masih
+1. ~~**Nama owner isu tidak terpapar.**~~ **Sudah dibaiki (2 Dis 2026)**: peta nama kini dikunci dengan `user_id` (`src/lib/issues/people.ts` + ujian). Baris isu yang ada `assigned_to` masih
    menunjukkan "Unassigned". Punca: `issues.assigned_to` menyimpan
    `profiles.user_id` (ikut foreign key dalam `050_issues.sql`), tetapi
    `src/app/(dashboard)/issues/page.tsx` mencari nama dalam peta yang

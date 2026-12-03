@@ -24,7 +24,7 @@ export const THEME_IDS = [
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-// CRM PTMO OPERATION DEPT ships on its own accent — the Minda Optima
+// CRM PTMO SALES DEPT ships on its own accent — the Minda Optima
 // logo blue, used sparingly (see globals.css). The other accents stay
 // in the picker for anyone who wants them.
 export const DEFAULT_THEME: ThemeId = "ptmo";
