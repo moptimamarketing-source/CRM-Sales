@@ -34,6 +34,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePresence } from "@/hooks/use-presence";
+import type { LeadStagesState } from "@/hooks/use-lead-stages";
+import {
+  STAGE_ALL,
+  STAGE_NONE,
+  isAiHandedOff,
+  isAiHandling,
+  matchesStageFilter,
+  type ContactLead,
+} from "@/lib/inbox/sales-inbox";
 
 interface ConversationListProps {
   activeConversationId: string | null;
@@ -53,6 +62,12 @@ interface ConversationListProps {
    * the same chip on every row is noise, not information.
    */
   showBranch?: boolean;
+  /**
+   * Lead stage per contact (Lead Sales pipeline). When given and the
+   * account has that pipeline, each row shows its stage and the list
+   * gains a Stage filter.
+   */
+  leadStages?: LeadStagesState;
 }
 
 const STATUS_COLORS: Record<ConversationStatus, string> = {
@@ -63,7 +78,8 @@ const STATUS_COLORS: Record<ConversationStatus, string> = {
 
 
 
-type InboxFilter = ConversationStatus | "all" | "unread";
+// "ai" = the AI is still answering; "handoff" = the AI handed it to a person.
+type InboxFilter = ConversationStatus | "all" | "unread" | "ai" | "handoff";
 
 export function ConversationList({
   activeConversationId,
@@ -72,6 +88,7 @@ export function ConversationList({
   onConversationsLoaded,
   resyncToken = 0,
   showBranch = false,
+  leadStages,
 }: ConversationListProps) {
   const t = useTranslations("Inbox.conversationList");
   // Which threads a teammate already has open (migration 041). Marking
@@ -91,6 +108,8 @@ export function ConversationList({
     { label: t("filterOpen"), value: "open" },
     { label: t("filterPending"), value: "pending" },
     { label: t("filterClosed"), value: "closed" },
+    { label: t("filterAi"), value: "ai" },
+    { label: t("filterHandoff"), value: "handoff" },
   ], [t]);
 
   const [search, setSearch] = useState("");
@@ -99,6 +118,10 @@ export function ConversationList({
   // Ownership filter. Composes with the status filter above rather than
   // replacing it — "my open threads" is the question staff actually ask.
   const [assignment, setAssignment] = useState<AssignmentFilter>("all");
+  // Lead stage filter (respond.io's Lifecycle folders).
+  const [stageFilter, setStageFilter] = useState<string>(STAGE_ALL);
+  const stageList = leadStages?.pipelineId ? leadStages.stages : [];
+  const leads = leadStages?.leads;
   // Contact-based filters (issue #272). Tags use OR logic (a conversation
   // matches if its contact carries any selected tag), consistent with
   // Broadcast audience filtering. Company is an exact match on the field.
@@ -228,6 +251,10 @@ export function ConversationList({
 
     if (filter === "unread") {
       result = result.filter((c) => c.unread_count > 0);
+    } else if (filter === "ai") {
+      result = result.filter(isAiHandling);
+    } else if (filter === "handoff") {
+      result = result.filter(isAiHandedOff);
     } else if (filter !== "all") {
       result = result.filter((c) => c.status === filter);
     }
@@ -235,6 +262,12 @@ export function ConversationList({
     if (assignment !== "all") {
       result = result.filter((c) =>
         matchesAssignment(c, assignment, currentUserId),
+      );
+    }
+
+    if (stageFilter !== STAGE_ALL && leads) {
+      result = result.filter((c) =>
+        matchesStageFilter(c.contact_id, stageFilter, leads),
       );
     }
 
@@ -264,6 +297,8 @@ export function ConversationList({
     filter,
     assignment,
     currentUserId,
+    stageFilter,
+    leads,
     search,
     selectedTagIds,
     selectedCompany,
@@ -379,6 +414,77 @@ export function ConversationList({
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
+          {/* Lead stage — respond.io's Lifecycle view of the queue. */}
+          {stageList.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                className={cn(
+                  "inline-flex max-w-40 items-center justify-center h-8 gap-1 lg:h-7 px-2 text-xs rounded-md hover:bg-muted",
+                  stageFilter !== STAGE_ALL
+                    ? "text-primary-readable"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <span className="truncate">
+                  {stageFilter === STAGE_ALL
+                    ? t("stage")
+                    : stageFilter === STAGE_NONE
+                      ? t("stageNone")
+                      : (stageList.find((s) => s.id === stageFilter)?.name ??
+                        t("stage"))}
+                </span>
+                <ChevronDown className="h-3 w-3 shrink-0" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="max-h-64 w-56 border-border bg-popover"
+              >
+                <DropdownMenuItem
+                  onClick={() => setStageFilter(STAGE_ALL)}
+                  className={cn(
+                    "text-sm",
+                    stageFilter === STAGE_ALL
+                      ? "text-primary-readable"
+                      : "text-popover-foreground",
+                  )}
+                >
+                  {t("stageAll")}
+                </DropdownMenuItem>
+                {stageList.map((st) => (
+                  <DropdownMenuItem
+                    key={st.id}
+                    onClick={() => setStageFilter(st.id)}
+                    className={cn(
+                      "text-sm",
+                      stageFilter === st.id
+                        ? "text-primary-readable"
+                        : "text-popover-foreground",
+                    )}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: st.color }}
+                      />
+                      <span className="truncate">{st.name}</span>
+                    </span>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuItem
+                  onClick={() => setStageFilter(STAGE_NONE)}
+                  className={cn(
+                    "text-sm",
+                    stageFilter === STAGE_NONE
+                      ? "text-primary-readable"
+                      : "text-popover-foreground",
+                  )}
+                >
+                  {t("stageNone")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
 
           {tags.length > 0 && (
             <DropdownMenu>
@@ -552,6 +658,7 @@ export function ConversationList({
                 showBranch={showBranch}
                 otherViewers={getCoViewers(conv.id).length}
                 assignee={assigneeBadge(conv, currentUserId, nameFor)}
+                lead={stageList.length > 0 ? leads?.get(conv.contact_id) : undefined}
                 onSelect={handleSelect}
                 t={t}
               />
@@ -586,6 +693,8 @@ interface ConversationItemProps {
   otherViewers?: number;
   /** Owner chip, or null when nobody owns this thread. */
   assignee?: ReturnType<typeof assigneeBadge>;
+  /** The contact's lead stage, when it is a lead. */
+  lead?: ContactLead;
 }
 
 function ConversationItem({
@@ -596,6 +705,7 @@ function ConversationItem({
   showBranch = false,
   otherViewers = 0,
   assignee = null,
+  lead,
 }: ConversationItemProps) {
   const tRel = useTranslations("RelativeTime");
   const locale = useLocale();
@@ -643,6 +753,20 @@ function ConversationItem({
           </span>
           <span className="shrink-0 text-[10px] text-muted-foreground">{timeAgo}</span>
         </div>
+        {lead && (
+          <div className="mt-0.5">
+            <span
+              className="inline-flex max-w-full items-center rounded-full px-1.5 py-0.5 text-[10px] font-medium"
+              style={{
+                backgroundColor: `${lead.stage.color}20`,
+                color: lead.stage.color,
+              }}
+              title={t("stageOf", { stage: lead.stage.name })}
+            >
+              <span className="truncate">{lead.stage.name}</span>
+            </span>
+          </div>
+        )}
         {showBranch && conversation.whatsapp_config && (
           <div className="mt-0.5">
             <span className="inline-flex max-w-full items-center rounded-full border border-primary-soft-2 bg-primary-soft px-1.5 py-0.5 text-[10px] font-medium text-primary-readable">

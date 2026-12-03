@@ -32,6 +32,7 @@ Tiada data sebenar digunakan.
 | Inbox | `/inbox` | BERFUNGSI (baca/tulis DB). **TIADA**: hantar/terima WhatsApp sebenar | `src/app/(dashboard)/inbox/`, `src/lib/whatsapp/` |
 | Belum Dibalas | `/ops/unanswered` | BERFUNGSI | `src/app/(dashboard)/ops/unanswered/`, `src/components/ops/unanswered-board.tsx`, `src/lib/ops/` |
 | Lead Sales (baru, 2 Dis) | `/leads` | BERFUNGSI tempatan: stage (pipeline "Lead Sales", boleh diubah), owner, follow-up | `src/app/(dashboard)/leads/`, `src/lib/leads/` |
+| Fungsi inbox ala respond.io (baru, 3 Dis) | `/inbox` | Stage lead dalam senarai + panel kenalan (tukar / jadikan lead), tapis ikut stage, tapis AI sedang balas / diserah AI, @mention dalam nota (notifikasi), sebab tutup chat. Perlu migrasi 058 | `src/lib/inbox/sales-inbox.ts`, `src/hooks/use-lead-stages.ts`, `src/components/inbox/close-reason-dialog.tsx` |
 | Isu & Tindakan (senarai) | `/issues` | BERFUNGSI | `src/app/(dashboard)/issues/page.tsx` |
 | Isu & Tindakan (butiran) | `/issues/[id]` | BERFUNGSI | `src/app/(dashboard)/issues/[id]/`, `src/lib/issues/` |
 | Kenalan | `/contacts` | BERFUNGSI | `src/app/(dashboard)/contacts/`, `src/lib/contacts*` |

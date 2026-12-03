@@ -185,7 +185,13 @@
       "assignedTo": "Ditugaskan kepada {name}",
       "assignedToYou": "Ditugaskan kepada anda",
       "assignedToUnknown": "Ditugaskan kepada rakan sepasukan",
-      "loadingConversations": "Memuat perbualan"
+      "loadingConversations": "Memuat perbualan",
+      "filterAi": "AI sedang balas",
+      "filterHandoff": "Diserah oleh AI",
+      "stage": "Stage",
+      "stageAll": "Semua stage",
+      "stageNone": "Bukan lead",
+      "stageOf": "Stage lead: {stage}"
     },
     "messageThread": {
       "backToConversations": "Kembali ke perbualan",
@@ -223,7 +229,8 @@
       "noCustomerMessages": "Tiada mesej pelanggan",
       "authorYou": "Anda",
       "unknownAuthor": "Tidak diketahui",
-      "unnamedContact": "Pelanggan"
+      "unnamedContact": "Pelanggan",
+      "statusFailed": "Status gagal ditukar. Cuba lagi."
     },
     "sessionTimer": {
       "expired": "Tamat tempoh",
@@ -365,7 +372,15 @@
       "noTags": "Tiada tag",
       "noDeals": "Tiada deal",
       "addNotePlaceholder": "Tambah nota...",
-      "noContact": "Tiada kenalan dipilih"
+      "noContact": "Tiada kenalan dipilih",
+      "leadStage": "Stage lead",
+      "makeLead": "Jadikan lead",
+      "leadCreated": "Ditambah ke Lead Sales.",
+      "stageSaved": "Stage disimpan.",
+      "stageFailed": "Gagal simpan. Cuba lagi.",
+      "mentionHint": "Taip @ dan nama untuk beritahu rakan sepasukan.",
+      "mentionSent": "{count} rakan sepasukan diberitahu.",
+      "noteFailed": "Nota gagal disimpan."
     },
     "aiBanner": {
       "pausedTitle": "Pembantu AI dijeda di sini",
@@ -376,6 +391,18 @@
       "resumed": "AI disambung semula.",
       "updateError": "Gagal mengemas kini pembantu AI.",
       "networkError": "Gagal menghubungi pelayan."
+    },
+    "closeReason": {
+      "title": "Kenapa chat ini ditutup?",
+      "registered": "Daftar",
+      "trialBooked": "Kelas percubaan ditempah",
+      "notInterested": "Tak berminat",
+      "noResponse": "Tiada respons",
+      "wrongNumber": "Salah nombor / spam",
+      "other": "Lain-lain",
+      "otherPlaceholder": "Tulis sebabnya",
+      "skip": "Tutup tanpa sebab",
+      "confirm": "Tutup chat"
     }
   },
   "Contacts": {

@@ -56,6 +56,8 @@ import { deleteAccountMedia } from "@/lib/storage/upload-media";
 import { TemplatePicker } from "./template-picker";
 import { AiThreadBanner } from "./ai-thread-banner";
 import { OpenCaseDialog } from "./open-case-dialog";
+import { CloseReasonDialog } from "./close-reason-dialog";
+import { closeReasonKey, statusUpdate } from "@/lib/inbox/sales-inbox";
 import { buildReplyPreview } from "./reply-quote";
 import { renderTemplateBody } from "@/lib/whatsapp/template-body";
 import { toast } from "sonner";
@@ -75,7 +77,11 @@ interface MessageThreadProps {
   onMessagesLoaded: (messages: Message[]) => void;
   onNewMessage: (message: Message) => void;
   onUpdateMessage: (id: string, updates: Partial<Message>) => void;
-  onStatusChange: (conversationId: string, status: ConversationStatus) => void;
+  onStatusChange: (
+    conversationId: string,
+    status: ConversationStatus,
+    closeReason?: string | null,
+  ) => void;
   onAssignChange: (
     conversationId: string,
     assignedAgentId: string | null,
@@ -199,6 +205,8 @@ export function MessageThread({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [templateModalOpen, setTemplateModalOpen] = useState(false);
   const [caseDialogOpen, setCaseDialogOpen] = useState(false);
+  const [closeDialogOpen, setCloseDialogOpen] = useState(false);
+  const tClose = useTranslations("Inbox.closeReason");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [reactions, setReactions] = useState<MessageReaction[]>([]);
   // Purely visual spin state for the manual-refresh button. The actual
@@ -677,19 +685,36 @@ export function MessageThread({
     [conversation, onNewMessage, onUpdateMessage, t],
   );
 
-  const handleStatusChange = useCallback(
-    async (status: ConversationStatus) => {
+  const saveStatus = useCallback(
+    async (status: ConversationStatus, closeReason: string | null = null) => {
       if (!conversation) return;
 
       const supabase = createClient();
-      await supabase
+      const { error } = await supabase
         .from("conversations")
-        .update({ status })
+        .update(statusUpdate(status, closeReason))
         .eq("id", conversation.id);
+      if (error) {
+        toast.error(t("statusFailed"));
+        return;
+      }
 
-      onStatusChange(conversation.id, status);
+      onStatusChange(conversation.id, status, status === "closed" ? closeReason : null);
     },
-    [conversation, onStatusChange]
+    [conversation, onStatusChange, t]
+  );
+
+  // Closing asks why first (respond.io's closing note); other statuses
+  // save straight away.
+  const handleStatusChange = useCallback(
+    (status: ConversationStatus) => {
+      if (status === "closed" && conversation?.status !== "closed") {
+        setCloseDialogOpen(true);
+        return;
+      }
+      void saveStatus(status);
+    },
+    [conversation?.status, saveStatus]
   );
 
   const handleOpenTemplates = useCallback(() => {
@@ -1087,6 +1112,13 @@ export function MessageThread({
                   currentStatus?.color ?? "text-muted-foreground"
                 )}>
                 {currentStatus ? t(currentStatus.labelKey) : t("status")}
+                {conversation.status === "closed" && conversation.close_reason && (
+                  <span className="max-w-28 truncate text-muted-foreground">
+                    · {closeReasonKey(conversation.close_reason)
+                      ? tClose(closeReasonKey(conversation.close_reason)!)
+                      : conversation.close_reason}
+                  </span>
+                )}
                 <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -1319,6 +1351,12 @@ export function MessageThread({
         onClearReply={() => setReplyTo(null)}
         branchName={branchName}
         coViewerNames={coViewerNames}
+      />
+
+      <CloseReasonDialog
+        open={closeDialogOpen}
+        onOpenChange={setCloseDialogOpen}
+        onConfirm={(reason) => void saveStatus("closed", reason)}
       />
 
       <OpenCaseDialog
