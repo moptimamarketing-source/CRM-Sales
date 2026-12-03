@@ -17,6 +17,10 @@ export const LEAD_PIPELINE_NAME = "Lead Sales";
 export interface DefaultLeadStage {
   name: string;
   color: string;
+  /** The silent-lead rule leaves leads at this stage alone (migration 059). */
+  skipSilentRule?: boolean;
+  /** Silent leads are moved here after the cold-day limit (migration 059). */
+  isColdStage?: boolean;
 }
 
 export const DEFAULT_LEAD_STAGES: readonly DefaultLeadStage[] = [
@@ -25,9 +29,9 @@ export const DEFAULT_LEAD_STAGES: readonly DefaultLeadStage[] = [
   { name: "Info anak lengkap", color: "#eab308" },
   { name: "Pakej diterangkan", color: "#f97316" },
   { name: "Intro / TCE ditempah", color: "#8b5cf6" },
-  { name: "Bayaran disahkan", color: "#14b8a6" },
-  { name: "Daftar", color: "#22c55e" },
-  { name: "Sejuk / tutup", color: "#6b7280" },
+  { name: "Bayaran disahkan", color: "#14b8a6", skipSilentRule: true },
+  { name: "Daftar", color: "#22c55e", skipSilentRule: true },
+  { name: "Sejuk / tutup", color: "#6b7280", skipSilentRule: true, isColdStage: true },
 ];
 
 /** Rows to insert into `pipeline_stages` for a new Lead Sales pipeline. */
@@ -37,6 +41,8 @@ export function defaultLeadStageRows(pipelineId: string) {
     name: s.name,
     color: s.color,
     position,
+    skip_silent_rule: !!s.skipSilentRule,
+    is_cold_stage: !!s.isColdStage,
   }));
 }
 

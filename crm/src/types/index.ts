@@ -208,7 +208,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'note_mention';
+export type NotificationType = 'conversation_assigned' | 'note_mention' | 'follow_up_due';
 
 export interface Notification {
   id: string;

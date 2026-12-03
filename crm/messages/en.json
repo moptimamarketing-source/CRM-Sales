@@ -2470,6 +2470,29 @@
     "ownerSaved": "Owner updated",
     "followUpSaved": "Follow-up set",
     "followUpDone": "Follow-up marked done",
-    "leadAdded": "Lead added"
+    "leadAdded": "Lead added",
+    "automation": {
+      "open": "Lead automation",
+      "title": "Lead automation",
+      "description": "Rules that keep leads moving without manual work. They run on a schedule; Check now runs them straight away.",
+      "autoCreate": "New chats and forms become leads",
+      "autoCreateHint": "Each new contact gets one lead at the first stage. The owner is whoever holds the chat.",
+      "followUpDays": "Follow-up task after a silent lead (days)",
+      "followUpDaysHint": "The owner gets a follow-up task and a notification. 0 turns this off.",
+      "coldDays": "Move a silent lead to the cold stage after (days)",
+      "coldDaysHint": "Leads in payment, registration or cold stages are left alone. 0 turns this off.",
+      "ownerHint": "The first staff reply moves a lead from the first stage to the second.",
+      "error": {
+        "followUpRange": "Follow-up days must be a whole number from 0 to {maxFollowUp}.",
+        "coldRange": "Cold days must be a whole number from 0 to {maxCold}.",
+        "coldBeforeFollowUp": "The cold rule must come after the follow-up rule."
+      },
+      "save": "Save",
+      "saved": "Lead automation saved",
+      "saveFailed": "That did not save. Try again.",
+      "sweepNow": "Check now",
+      "sweepDone": "Done: {notified} follow-up reminders, {created} new follow-up tasks, {cold} leads moved to cold.",
+      "sweepFailed": "The check did not run. Try again."
+    }
   }
 }

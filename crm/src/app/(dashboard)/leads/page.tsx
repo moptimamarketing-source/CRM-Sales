@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
+import { Check, MessageSquare, Plus, Search, Settings2, Zap } from "lucide-react";
 import { toast } from "sonner";
 
 import { createClient } from "@/lib/supabase/client";
@@ -24,6 +24,7 @@ import {
   type FollowUpState,
 } from "@/lib/leads/follow-up";
 import { Input } from "@/components/ui/input";
+import { LeadAutomationDialog } from "@/components/leads/lead-automation-dialog";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageSkeleton, CardGridSkeleton } from "../page-skeletons";
 
@@ -117,6 +118,7 @@ export default function LeadsPage() {
   const [conversations, setConversations] = useState<ConversationRow[]>([]);
   const [contacts, setContacts] = useState<ContactOption[]>([]);
   const [busy, setBusy] = useState(false);
+  const [automationOpen, setAutomationOpen] = useState(false);
 
   const [q, setQ] = useState("");
   const [stage, setStage] = useState<string>(ALL);
@@ -383,12 +385,29 @@ export default function LeadsPage() {
           <p className="mt-1 text-sm text-muted-foreground">{t("description")}</p>
         </div>
         {pipelineId && canEditSettings ? (
-          <Link href="/pipelines" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            <Settings2 className="size-4" />
-            {t("editStages")}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={() => setAutomationOpen(true)}>
+              <Zap className="size-4" />
+              {t("automation.open")}
+            </Button>
+            <Link href="/pipelines" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <Settings2 className="size-4" />
+              {t("editStages")}
+            </Link>
+          </div>
         ) : null}
       </header>
+
+      {canEditSettings && accountId ? (
+        <LeadAutomationDialog
+          open={automationOpen}
+          onOpenChange={setAutomationOpen}
+          supabase={supabase}
+          accountId={accountId}
+          userId={user?.id ?? null}
+          onSwept={load}
+        />
+      ) : null}
 
       {loadError ? (
         <div className="rounded-lg border border-destructive/70 bg-destructive/10 px-4 py-3 text-sm text-destructive">
