@@ -36,6 +36,6 @@ Repo ini ialah **salinan bersih** CRM untuk belajar dan menambah baik. Baca
   `supabase/migrations/050_issues.sql`
 - Belum Dibalas: `src/app/(dashboard)/ops/unanswered`,
   `src/components/ops/unanswered-board.tsx`, `src/lib/ops/`
-- Skema: `supabase/migrations/` (001 → 058, ikut turutan; jangan ubah migrasi
+- Skema: `supabase/migrations/` (001 → 059, ikut turutan; jangan ubah migrasi
   lama yang sudah ada — tambah fail baharu bernombor seterusnya)
 - Data ujian: `supabase/seed.sql`

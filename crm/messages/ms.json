@@ -2470,6 +2470,29 @@
     "ownerSaved": "Owner dikemas kini",
     "followUpSaved": "Follow-up ditetapkan",
     "followUpDone": "Follow-up ditanda selesai",
-    "leadAdded": "Lead ditambah"
+    "leadAdded": "Lead ditambah",
+    "automation": {
+      "open": "Automasi lead",
+      "title": "Automasi lead",
+      "description": "Peraturan yang gerakkan lead tanpa kerja manual. Ia berjalan ikut jadual; Semak sekarang jalankan terus.",
+      "autoCreate": "Chat dan borang baharu jadi lead",
+      "autoCreateHint": "Setiap kenalan baharu dapat satu lead di peringkat pertama. Pemilik ialah staf yang pegang chat.",
+      "followUpDays": "Tugasan follow-up selepas lead senyap (hari)",
+      "followUpDaysHint": "Pemilik dapat tugasan follow-up dan notifikasi. 0 untuk matikan.",
+      "coldDays": "Pindah lead senyap ke peringkat sejuk selepas (hari)",
+      "coldDaysHint": "Lead di peringkat bayaran, daftar atau sejuk tidak disentuh. 0 untuk matikan.",
+      "ownerHint": "Balasan pertama staf gerakkan lead dari peringkat pertama ke peringkat kedua.",
+      "error": {
+        "followUpRange": "Hari follow-up mesti nombor bulat dari 0 hingga {maxFollowUp}.",
+        "coldRange": "Hari sejuk mesti nombor bulat dari 0 hingga {maxCold}.",
+        "coldBeforeFollowUp": "Peraturan sejuk mesti selepas peraturan follow-up."
+      },
+      "save": "Simpan",
+      "saved": "Automasi lead disimpan",
+      "saveFailed": "Tak berjaya simpan. Cuba lagi.",
+      "sweepNow": "Semak sekarang",
+      "sweepDone": "Siap: {notified} peringatan follow-up, {created} tugasan follow-up baharu, {cold} lead dipindah ke sejuk.",
+      "sweepFailed": "Semakan tak berjalan. Cuba lagi."
+    }
   }
 }

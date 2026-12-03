@@ -7,7 +7,7 @@ import { relativeTime } from "@/lib/time/relative";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import type { Notification } from "@/types";
-import { AtSign, Bell, CheckCheck, UserPlus } from "lucide-react";
+import { AtSign, Bell, CheckCheck, Clock, UserPlus } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ import { toast } from "sonner";
 const TYPE_ICON: Record<Notification["type"], typeof Bell> = {
   conversation_assigned: UserPlus,
   note_mention: AtSign,
+  follow_up_due: Clock,
 };
 
 export default function NotificationsPage() {
@@ -121,6 +122,9 @@ export default function NotificationsPage() {
       if (!n.read_at) markRead(n.id);
       if (n.conversation_id) {
         router.push(`/inbox?c=${n.conversation_id}`);
+      } else if (n.type === "follow_up_due") {
+        // A lead from a form may have no chat yet: its follow-up lives on /leads.
+        router.push("/leads");
       }
     },
     [markRead, router],

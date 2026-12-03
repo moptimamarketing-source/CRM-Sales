@@ -27,6 +27,13 @@ describe("lead stages", () => {
     expect(rows[0].name).toBe("Lead baru");
   });
 
+  it("marks paid, registered and cold stages for the silent-lead rule", () => {
+    const rows = defaultLeadStageRows("p1");
+    const skipped = rows.filter((r) => r.skip_silent_rule).map((r) => r.name);
+    expect(skipped).toEqual(["Bayaran disahkan", "Daftar", "Sejuk / tutup"]);
+    expect(rows.filter((r) => r.is_cold_stage).map((r) => r.name)).toEqual(["Sejuk / tutup"]);
+  });
+
   it("has unique stage names", () => {
     const names = DEFAULT_LEAD_STAGES.map((s) => s.name.toLowerCase());
     expect(new Set(names).size).toBe(names.length);
