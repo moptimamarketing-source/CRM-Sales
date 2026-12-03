@@ -1,0 +1,9 @@
+@import '../../(dashboard)/preview/openkuasa/contacts/theme.css';
+@source '.';
+
+/* Public pages have no CRM shell padding or product rail to compensate for. */
+.ok-theme.ok-public {
+  min-height: 100dvh;
+  margin: 0;
+  padding-inline-start: 0;
+}

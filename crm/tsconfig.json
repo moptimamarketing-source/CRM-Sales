@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": [
+    "node_modules",
+    // Two untracked vendored copies of the command-board app, each with
+    // its own deps and its own bundled dist/ and .next/. They are not
+    // part of this project's build; without these excludes `tsc` reports
+    // 145 errors from them and none from src/, which forced every
+    // release gate in phase 1 to run against a clean archive instead of
+    // the working checkout.
+    "project-command-board",
+    "tools",
+    // mcp-server is a separate package with its own package.json, tsconfig
+    // and dependencies. It is not installed by the root `npm ci`, so the
+    // root typecheck must not try to resolve its imports.
+    "mcp-server"
+  ]
+}

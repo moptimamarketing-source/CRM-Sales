@@ -1,0 +1,259 @@
+/*
+Copied from OpenKuasa (https://github.com/OpenKuasa/OpenKuasa),
+src/app/globals.css at 316dd985fb6f4c0f377722c09985c3df4ff35434.
+Licensed under AGPL-3.0-only; see LICENSE and NOTICE.
+Modified for PTMO CRM on 2026-11-16: scope tokens, utilities and base resets to the preview; follow CRM mode and preserve the demo's content width.
+*/
+
+@reference "tailwindcss/theme.css";
+@reference "tw-animate-css";
+@reference "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *, [data-mode="dark"] *));
+
+/* Reference-only tokens generate upstream utilities without changing global tokens. */
+@theme inline reference {
+  /* The form widths from which a document line is one row (line-items-editor.tsx, lineRowFromRem). */
+  --container-lines-row: 54rem;
+  --container-lines-row-sales: 60rem;
+  --color-brand: var(--brand);
+  --color-mk-bg: var(--mk-bg);
+  --color-mk-surface: var(--mk-surface);
+  --color-mk-surface-2: var(--mk-surface-2);
+  --color-mk-fg: var(--mk-fg);
+  --color-mk-muted: var(--mk-muted);
+  --color-mk-subtle: var(--mk-subtle);
+  --color-mk-border: var(--mk-border);
+  --color-mk-accent: var(--mk-accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@source '../../../../../components/openkuasa';
+@source '../../../../../screens/openkuasa';
+
+/* Even missing upstream utilities are generated, and all selectors stay in this preview. */
+.ok-theme {
+  @tailwind utilities source(none);
+}
+
+.ok-theme {
+  /* Brand emerald: the logo and Taming Sari stay this colour everywhere. */
+  --brand: oklch(0.52 0.125 164);
+
+  /*
+   * One accent per product. The plain value is for light surfaces (white text
+   * sits on it); the -bright value is for dark surfaces such as the landing page.
+   */
+  --product-command: oklch(0.52 0.125 164);
+  --product-command-bright: oklch(0.77 0.15 163);
+  --product-reach: oklch(0.56 0.2 8);
+  --product-reach-bright: oklch(0.76 0.15 8);
+  --product-crm: oklch(0.53 0.095 210);
+  --product-crm-bright: oklch(0.79 0.12 205);
+  --product-people: oklch(0.52 0.16 257);
+  --product-people-bright: oklch(0.75 0.13 250);
+  --product-hire: oklch(0.57 0.17 48);
+  --product-hire-bright: oklch(0.78 0.15 55);
+  --product-finance: oklch(0.54 0.115 78);
+  --product-finance-bright: oklch(0.83 0.14 85);
+
+  /*
+   * Marketing surfaces (landing, pricing): page, cards, text and accent. Light
+   * values here, dark values under .dark. Use the mk-* Tailwind colours
+   * (bg-mk-bg, text-mk-fg, text-mk-muted, border-mk-border, …).
+   */
+  --mk-bg: oklch(0.985 0.004 165);
+  --mk-surface: oklch(1 0 0);
+  --mk-surface-2: oklch(0.96 0.006 165);
+  --mk-fg: oklch(0.17 0.01 240);
+  --mk-muted: oklch(0.42 0.015 200);
+  --mk-subtle: oklch(0.5 0.015 200);
+  --mk-border: oklch(0.9 0.006 165);
+  --mk-accent: oklch(0.5 0.125 164);
+  /* Product accents as text or line colour on a marketing surface. */
+  --mk-product-command: var(--product-command);
+  --mk-product-reach: var(--product-reach);
+  --mk-product-crm: var(--product-crm);
+  --mk-product-people: var(--product-people);
+  --mk-product-hire: var(--product-hire);
+  --mk-product-finance: var(--product-finance);
+
+  /* Active accent; a product scope (below) swaps these three. */
+  --pc: var(--brand);
+  --pc-soft: oklch(0.96 0.02 164);
+  --pc-ink: oklch(0.42 0.12 164);
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0.01 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.01 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.01 240);
+  --primary: oklch(0.52 0.125 164);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0.004 240);
+  --secondary-foreground: oklch(0.21 0.01 240);
+  --muted: oklch(0.975 0.004 240);
+  --muted-foreground: oklch(0.52 0.015 245);
+  --accent: oklch(0.96 0.02 164);
+  --accent-foreground: oklch(0.42 0.12 164);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0.004 240);
+  --input: oklch(0.922 0.004 240);
+  --ring: oklch(0.52 0.125 164);
+  --chart-1: oklch(0.52 0.125 164);
+  --chart-2: oklch(0.62 0.12 200);
+  --chart-3: oklch(0.65 0.14 85);
+  --chart-4: oklch(0.6 0.16 25);
+  --chart-5: oklch(0.55 0.14 250);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.985 0.003 240);
+  --sidebar-foreground: oklch(0.3 0.01 245);
+  --sidebar-primary: oklch(0.52 0.125 164);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.96 0.02 164);
+  --sidebar-accent-foreground: oklch(0.42 0.12 164);
+  --sidebar-border: oklch(0.922 0.004 240);
+  --sidebar-ring: oklch(0.52 0.125 164);
+
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  min-height: calc(100% + 2rem);
+  margin: -1rem;
+  /* The demo's persistent product rail consumes 64px in addition to its sidebar.
+     Reserve that width here so the copied page keeps its card sizes and wrapping. */
+  padding-inline-start: 4rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 640px) {
+  .ok-theme {
+    margin: -1.5rem;
+    min-height: calc(100% + 3rem);
+  }
+}
+
+.ok-theme:is(.dark, [data-mode='dark']),
+:is(.dark, [data-mode='dark']) .ok-theme {
+  --background: oklch(0.17 0.015 250);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.017 250);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.017 250);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.64 0.13 164);
+  --primary-foreground: oklch(0.17 0.02 250);
+  --secondary: oklch(0.27 0.015 250);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.27 0.015 250);
+  --muted-foreground: oklch(0.72 0.01 245);
+  --accent: oklch(0.3 0.03 164);
+  --accent-foreground: oklch(0.9 0.05 164);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.64 0.13 164);
+  --chart-1: oklch(0.64 0.13 164);
+  --chart-2: oklch(0.67 0.12 200);
+  --chart-3: oklch(0.7 0.14 85);
+  --chart-4: oklch(0.65 0.16 25);
+  --chart-5: oklch(0.67 0.13 250);
+  --sidebar: oklch(0.21 0.017 250);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.64 0.13 164);
+  --sidebar-primary-foreground: oklch(0.17 0.02 250);
+  --sidebar-accent: oklch(0.3 0.03 164);
+  --sidebar-accent-foreground: oklch(0.9 0.05 164);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.64 0.13 164);
+  color-scheme: dark;
+}
+
+.ok-theme[data-product='crm'] {
+  --pc: var(--product-crm);
+  --pc-soft: oklch(0.96 0.02 210);
+  --pc-ink: oklch(0.42 0.085 210);
+  /* The default second series is teal too; hand it the freed-up emerald. */
+  --chart-2: var(--brand);
+  --primary: var(--pc);
+  --ring: var(--pc);
+  --accent: var(--pc-soft);
+  --accent-foreground: var(--pc-ink);
+  --chart-1: var(--pc);
+  --sidebar-primary: var(--pc);
+  --sidebar-accent: var(--pc-soft);
+  --sidebar-accent-foreground: var(--pc-ink);
+  --sidebar-ring: var(--pc);
+}
+
+.ok-theme[data-product='crm']:is(.dark, [data-mode='dark']),
+:is(.dark, [data-mode='dark']) .ok-theme[data-product='crm'] {
+  --pc: oklch(0.7 0.11 207);
+  --pc-soft: oklch(0.3 0.03 210);
+  --pc-ink: oklch(0.9 0.05 210);
+  --chart-2: oklch(0.64 0.13 164);
+}
+
+/* Undo CRM-only heading and table base rules inside the copied page. */
+@layer base {
+  .ok-theme :is(h1, h2, h3, h4) {
+    /* CRM's heading utilities also set this variable; clear it so text-2xl
+       can use the upstream line height unless a heading sets its own leading. */
+    --tw-leading: initial;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-wrap: initial;
+  }
+  .ok-theme table {
+    font-variant-numeric: normal;
+  }
+  .ok-theme * {
+    border-color: var(--border);
+  }
+}
