@@ -152,6 +152,8 @@ export interface ContactNote {
   contact_id: string;
   user_id: string;
   note_text: string;
+  /** Teammates tagged as "@Name" in the note (migration 058). */
+  mentioned_user_ids?: string[];
   created_at: string;
 }
 
@@ -193,13 +195,20 @@ export interface Conversation {
   ai_autoreply_disabled?: boolean;
   ai_reply_count?: number;
   ai_handoff_summary?: string | null;
+  /**
+   * Why the chat was closed (migration 058): a preset key from
+   * CLOSE_REASONS in src/lib/inbox/sales-inbox.ts, or free text.
+   * Cleared when the chat is reopened.
+   */
+  close_reason?: string | null;
+  closed_at?: string | null;
 }
 
 // ============================================================
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned';
+export type NotificationType = 'conversation_assigned' | 'note_mention';
 
 export interface Notification {
   id: string;

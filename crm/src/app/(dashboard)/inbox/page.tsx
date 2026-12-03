@@ -15,6 +15,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { ConversationList } from "@/components/inbox/conversation-list";
 import { MessageThread } from "@/components/inbox/message-thread";
 import { ContactSidebar } from "@/components/inbox/contact-sidebar";
+import { useLeadStages } from "@/hooks/use-lead-stages";
 import { toast } from "sonner";
 import { WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -55,6 +56,8 @@ export default function InboxPage() {
 
 function InboxPageInner() {
   const t = useTranslations("Inbox.page");
+  // Lead stage per contact, shared by the list and the contact panel.
+  const leadStages = useLeadStages();
   // Same value the `key` above is built from, so it cannot drift: this
   // component only exists for one zone, and the realtime topic below is
   // scoped to it.
@@ -566,12 +569,17 @@ function InboxPageInner() {
   );
 
   const handleStatusChange = useCallback(
-    (conversationId: string, status: ConversationStatus) => {
+    (
+      conversationId: string,
+      status: ConversationStatus,
+      closeReason: string | null = null,
+    ) => {
+      const patch = { status, close_reason: closeReason };
       setConversations((prev) =>
-        prev.map((c) => (c.id === conversationId ? { ...c, status } : c))
+        prev.map((c) => (c.id === conversationId ? { ...c, ...patch } : c))
       );
       if (activeConversation?.id === conversationId) {
-        setActiveConversation((prev) => (prev ? { ...prev, status } : prev));
+        setActiveConversation((prev) => (prev ? { ...prev, ...patch } : prev));
       }
     },
     [activeConversation]
@@ -634,6 +642,7 @@ function InboxPageInner() {
             onConversationsLoaded={handleConversationsLoaded}
             resyncToken={resyncToken}
             showBranch={numberCount > 1}
+            leadStages={leadStages}
           />
         </div>
 
@@ -677,7 +686,11 @@ function InboxPageInner() {
             toggle — which is itself desktop-only — never affects it. */}
         {contactPanelOpen && (
           <div className="hidden lg:block">
-            <ContactSidebar contact={activeContact} />
+            <ContactSidebar
+              contact={activeContact}
+              conversationId={activeConversation?.id ?? null}
+              leadStages={leadStages}
+            />
           </div>
         )}
       </div>

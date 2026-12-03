@@ -185,7 +185,13 @@
       "assignedTo": "Assigned to {name}",
       "assignedToYou": "Assigned to you",
       "assignedToUnknown": "Assigned to a teammate",
-      "loadingConversations": "Loading conversations"
+      "loadingConversations": "Loading conversations",
+      "filterAi": "AI replying",
+      "filterHandoff": "Handed off by AI",
+      "stage": "Stage",
+      "stageAll": "All stages",
+      "stageNone": "Not a lead",
+      "stageOf": "Lead stage: {stage}"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -223,7 +229,8 @@
       "noCustomerMessages": "No customer messages",
       "authorYou": "You",
       "unknownAuthor": "Unknown",
-      "unnamedContact": "Customer"
+      "unnamedContact": "Customer",
+      "statusFailed": "Could not change the status. Try again."
     },
     "sessionTimer": {
       "expired": "Expired",
@@ -365,7 +372,15 @@
       "noTags": "No tags",
       "noDeals": "No deals",
       "addNotePlaceholder": "Add a note...",
-      "noContact": "No contact selected"
+      "noContact": "No contact selected",
+      "leadStage": "Lead stage",
+      "makeLead": "Make lead",
+      "leadCreated": "Added to Lead Sales.",
+      "stageSaved": "Stage saved.",
+      "stageFailed": "Could not save. Try again.",
+      "mentionHint": "Type @ and a name to notify a teammate.",
+      "mentionSent": "{count, plural, one {# teammate notified.} other {# teammates notified.}}",
+      "noteFailed": "Could not save the note."
     },
     "aiBanner": {
       "pausedTitle": "AI assistant is paused here",
@@ -376,6 +391,18 @@
       "resumed": "AI resumed.",
       "updateError": "Couldn’t update the AI assistant.",
       "networkError": "Couldn’t reach the server."
+    },
+    "closeReason": {
+      "title": "Why are you closing this chat?",
+      "registered": "Registered",
+      "trialBooked": "Trial class booked",
+      "notInterested": "Not interested",
+      "noResponse": "No response",
+      "wrongNumber": "Wrong number / spam",
+      "other": "Other",
+      "otherPlaceholder": "Write the reason",
+      "skip": "Close without a reason",
+      "confirm": "Close chat"
     }
   },
   "Contacts": {
