@@ -48,7 +48,8 @@
     "menuSignOut": "Sign out",
     "calls": "Calls",
     "groupSales": "Sales",
-    "leads": "Leads"
+    "leads": "Leads",
+    "reports": "Lead Report"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -71,7 +72,8 @@
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
     "calls": "Calls",
-    "leads": "Leads"
+    "leads": "Leads",
+    "reports": "Lead Report"
   },
   "ZoneSwitcher": {
     "menuLabel": "Switch zone",
@@ -2493,6 +2495,56 @@
       "sweepNow": "Check now",
       "sweepDone": "Done: {notified} follow-up reminders, {created} new follow-up tasks, {cold} leads moved to cold.",
       "sweepFailed": "The check did not run. Try again."
-    }
+    },
+    "report": "Report"
+  },
+  "LeadReport": {
+    "title": "Lead Report",
+    "description": "Lead funnel, response time and per-staff performance for leads created in the chosen period.",
+    "period": "Period",
+    "periodDays": "{n} days",
+    "periodAll": "All",
+    "refresh": "Refresh",
+    "loadFailed": "The report failed to load. Try refreshing.",
+    "noPipeline": "There is no Lead Sales pipeline yet. Set it up on the Leads page first.",
+    "goToLeads": "Go to Leads",
+    "noOwner": "No owner",
+    "days": "{n} days",
+    "kpiLeads": "New leads",
+    "kpiLeadsSub": "{open} still open · {cold} cold",
+    "kpiTce": "Lead → TCE",
+    "kpiTceSub": "{count} reached TCE · median {days}",
+    "noTceStage": "No stage named TCE",
+    "kpiRegistered": "Lead → {stage}",
+    "kpiRegisteredSub": "{count} leads · {fromTce} of TCE",
+    "kpiResponse": "Response time (median)",
+    "kpiResponseSub": "{within} within target · {total} replies",
+    "noReplies": "No replies in this period yet",
+    "funnelTitle": "Lead funnel",
+    "funnelHint": "How many leads ever reached each stage. A lead that later went cold still counts at the furthest stage it reached.",
+    "noLeads": "No leads came in during this period.",
+    "leadsUnit": "leads",
+    "fromPrev": "{pct} of previous stage",
+    "median": "median {days}",
+    "currentlyHere": "{count} leads at this stage now",
+    "staffTitle": "Staff performance",
+    "staffHint": "Leads by owner. Response time counts the replies that staff member sent (same SLA clock as Unanswered).",
+    "noStaff": "No staff data yet.",
+    "colStaff": "Staff",
+    "colLeads": "Leads",
+    "colTce": "TCE",
+    "colRegistered": "Registered",
+    "colConversion": "Conversion",
+    "colCold": "Cold",
+    "colReplies": "Replies",
+    "colMedian": "Median response",
+    "colWithin": "Within target",
+    "botLine": "Bot / AI replied {total} times, median {median}.",
+    "allTimeReplies": "Response time for \"All\" only covers the last {days} days.",
+    "closeTitle": "Why chats were closed",
+    "closeHint": "{count} chats closed in this period.",
+    "noClosed": "No chats closed in this period.",
+    "noReason": "No reason",
+    "footnote": "Figures come from this CRM only. The stage list is not final; the report follows the stages in Pipeline → Lead Sales."
   }
 }

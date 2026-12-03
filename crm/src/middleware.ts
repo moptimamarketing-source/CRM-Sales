@@ -122,6 +122,7 @@ export async function middleware(request: NextRequest) {
     // src/lib/openkuasa/crm/preview-access.ts; this only stops signed-out
     // visits from rendering the shell.
     '/preview',
+    '/reports',
     '/settings',
   ]
   if (!user && protectedPaths.some(path => request.nextUrl.pathname.startsWith(path))) {

@@ -48,7 +48,8 @@
     "menuSignOut": "로그아웃",
     "calls": "Calls",
     "groupSales": "세일즈",
-    "leads": "리드"
+    "leads": "리드",
+    "reports": "리드 보고서"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -71,7 +72,8 @@
     "menuSettings": "설정",
     "menuSignOut": "로그아웃",
     "calls": "Calls",
-    "leads": "리드"
+    "leads": "리드",
+    "reports": "리드 보고서"
   },
   "ZoneSwitcher": {
     "menuLabel": "구역 전환",
@@ -2493,6 +2495,56 @@
       "sweepNow": "지금 확인",
       "sweepDone": "완료: 후속 알림 {notified}건, 새 후속 작업 {created}건, 비활성으로 이동한 리드 {cold}건.",
       "sweepFailed": "확인을 실행하지 못했습니다. 다시 시도하세요."
-    }
+    },
+    "report": "Report"
+  },
+  "LeadReport": {
+    "title": "Lead Report",
+    "description": "Lead funnel, response time and per-staff performance for leads created in the chosen period.",
+    "period": "Period",
+    "periodDays": "{n} days",
+    "periodAll": "All",
+    "refresh": "Refresh",
+    "loadFailed": "The report failed to load. Try refreshing.",
+    "noPipeline": "There is no Lead Sales pipeline yet. Set it up on the Leads page first.",
+    "goToLeads": "Go to Leads",
+    "noOwner": "No owner",
+    "days": "{n} days",
+    "kpiLeads": "New leads",
+    "kpiLeadsSub": "{open} still open · {cold} cold",
+    "kpiTce": "Lead → TCE",
+    "kpiTceSub": "{count} reached TCE · median {days}",
+    "noTceStage": "No stage named TCE",
+    "kpiRegistered": "Lead → {stage}",
+    "kpiRegisteredSub": "{count} leads · {fromTce} of TCE",
+    "kpiResponse": "Response time (median)",
+    "kpiResponseSub": "{within} within target · {total} replies",
+    "noReplies": "No replies in this period yet",
+    "funnelTitle": "Lead funnel",
+    "funnelHint": "How many leads ever reached each stage. A lead that later went cold still counts at the furthest stage it reached.",
+    "noLeads": "No leads came in during this period.",
+    "leadsUnit": "leads",
+    "fromPrev": "{pct} of previous stage",
+    "median": "median {days}",
+    "currentlyHere": "{count} leads at this stage now",
+    "staffTitle": "Staff performance",
+    "staffHint": "Leads by owner. Response time counts the replies that staff member sent (same SLA clock as Unanswered).",
+    "noStaff": "No staff data yet.",
+    "colStaff": "Staff",
+    "colLeads": "Leads",
+    "colTce": "TCE",
+    "colRegistered": "Registered",
+    "colConversion": "Conversion",
+    "colCold": "Cold",
+    "colReplies": "Replies",
+    "colMedian": "Median response",
+    "colWithin": "Within target",
+    "botLine": "Bot / AI replied {total} times, median {median}.",
+    "allTimeReplies": "Response time for \"All\" only covers the last {days} days.",
+    "closeTitle": "Why chats were closed",
+    "closeHint": "{count} chats closed in this period.",
+    "noClosed": "No chats closed in this period.",
+    "noReason": "No reason",
+    "footnote": "Figures come from this CRM only. The stage list is not final; the report follows the stages in Pipeline → Lead Sales."
   }
 }
