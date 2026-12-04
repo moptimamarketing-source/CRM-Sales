@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useTotalUnread } from "@/hooks/use-total-unread";
 import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
 import {
+  BarChart3,
   Bell,
   ClipboardList,
   Bot,
@@ -131,6 +132,7 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
       { href: "/leads", labelKey: "leads", icon: Target },
+      { href: "/reports", labelKey: "reports", icon: BarChart3 },
       { href: "/ops/unanswered", labelKey: "ops", icon: MessageSquareWarning },
       { href: "/calls", labelKey: "calls", icon: Phone },
     ],

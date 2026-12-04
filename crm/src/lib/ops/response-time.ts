@@ -31,6 +31,9 @@ export interface ResponseSampleInput {
   conversation_id: string;
   sender_type: SenderType;
   created_at: string;
+  /** Who sent it (auth user id for agents). Optional: only the lead
+   *  report reads it, to credit each reply to the staff who sent it. */
+  sender_id?: string | null;
 }
 
 export interface ResponseSample {
@@ -40,6 +43,10 @@ export interface ResponseSample {
   waitedMinutes: number;
   tier: SlaTier | null;
   state: SlaState;
+  /** sender_id of the reply that stopped the clock, when known. */
+  repliedBy?: string | null;
+  /** sender_type of that reply ("agent" or "bot"). */
+  repliedByType?: SenderType;
 }
 
 export interface ResponseTimeSummary {
@@ -92,6 +99,8 @@ export function deriveResponseSamples(
         waitedMinutes: wait.minutes,
         tier: wait.tier,
         state: slaState(wait.minutes, wait.tier),
+        repliedBy: m.sender_id ?? null,
+        repliedByType: m.sender_type,
       });
       pending = null;
     }

@@ -48,7 +48,8 @@
     "menuSignOut": "Log keluar",
     "calls": "Panggilan",
     "groupSales": "Sales",
-    "leads": "Lead"
+    "leads": "Lead",
+    "reports": "Laporan Lead"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -71,7 +72,8 @@
     "menuSettings": "Tetapan",
     "menuSignOut": "Log keluar",
     "calls": "Panggilan",
-    "leads": "Lead"
+    "leads": "Lead",
+    "reports": "Laporan Lead"
   },
   "ZoneSwitcher": {
     "menuLabel": "Tukar Zone",
@@ -2493,6 +2495,56 @@
       "sweepNow": "Semak sekarang",
       "sweepDone": "Siap: {notified} peringatan follow-up, {created} tugasan follow-up baharu, {cold} lead dipindah ke sejuk.",
       "sweepFailed": "Semakan tak berjalan. Cuba lagi."
-    }
+    },
+    "report": "Laporan"
+  },
+  "LeadReport": {
+    "title": "Laporan Lead",
+    "description": "Funnel lead, masa respons dan prestasi setiap staf untuk lead yang masuk dalam tempoh dipilih.",
+    "period": "Tempoh",
+    "periodDays": "{n} hari",
+    "periodAll": "Semua",
+    "refresh": "Muat semula",
+    "loadFailed": "Laporan gagal dimuatkan. Cuba muat semula.",
+    "noPipeline": "Belum ada pipeline Lead Sales. Sediakan dahulu di halaman Lead.",
+    "goToLeads": "Pergi ke Lead",
+    "noOwner": "Tiada owner",
+    "days": "{n} hari",
+    "kpiLeads": "Lead masuk",
+    "kpiLeadsSub": "{open} masih aktif · {cold} sejuk",
+    "kpiTce": "Lead → TCE",
+    "kpiTceSub": "{count} sampai TCE · median {days}",
+    "noTceStage": "Tiada stage bernama TCE",
+    "kpiRegistered": "Lead → {stage}",
+    "kpiRegisteredSub": "{count} lead · {fromTce} daripada TCE",
+    "kpiResponse": "Masa respons (median)",
+    "kpiResponseSub": "{within} dalam sasaran · {total} balasan",
+    "noReplies": "Belum ada balasan dalam tempoh ini",
+    "funnelTitle": "Funnel lead",
+    "funnelHint": "Berapa lead yang pernah sampai setiap stage. Lead yang kemudian jadi sejuk masih dikira pada stage paling jauh yang dicapai.",
+    "noLeads": "Tiada lead masuk dalam tempoh ini.",
+    "leadsUnit": "lead",
+    "fromPrev": "{pct} dari stage sebelum",
+    "median": "median {days}",
+    "currentlyHere": "{count} lead berada di stage ini sekarang",
+    "staffTitle": "Prestasi staf",
+    "staffHint": "Lead ikut owner. Masa respons dikira daripada balasan yang staf itu sendiri hantar (jam SLA sama seperti Belum Dibalas).",
+    "noStaff": "Belum ada data staf.",
+    "colStaff": "Staf",
+    "colLeads": "Lead",
+    "colTce": "TCE",
+    "colRegistered": "Daftar",
+    "colConversion": "Kadar tukar",
+    "colCold": "Sejuk",
+    "colReplies": "Balasan",
+    "colMedian": "Median respons",
+    "colWithin": "Dalam sasaran",
+    "botLine": "Bot / AI balas {total} kali, median {median}.",
+    "allTimeReplies": "Masa respons untuk \"Semua\" hanya kira {days} hari terakhir.",
+    "closeTitle": "Sebab chat ditutup",
+    "closeHint": "{count} chat ditutup dalam tempoh ini.",
+    "noClosed": "Tiada chat ditutup dalam tempoh ini.",
+    "noReason": "Tanpa sebab",
+    "footnote": "Data dikira daripada CRM ini sahaja. Senarai stage belum muktamad; laporan ikut stage dalam Pipeline → Lead Sales."
   }
 }

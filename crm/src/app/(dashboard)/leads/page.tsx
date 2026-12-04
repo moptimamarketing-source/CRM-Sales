@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, MessageSquare, Plus, Search, Settings2, Zap } from "lucide-react";
+import { BarChart3, Check, MessageSquare, Plus, Search, Settings2, Zap } from "lucide-react";
 import { toast } from "sonner";
 
 import { createClient } from "@/lib/supabase/client";
@@ -384,16 +384,24 @@ export default function LeadsPage() {
           <h1 className="text-2xl font-semibold text-foreground">{t("title")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t("description")}</p>
         </div>
-        {pipelineId && canEditSettings ? (
+        {pipelineId ? (
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => setAutomationOpen(true)}>
-              <Zap className="size-4" />
-              {t("automation.open")}
-            </Button>
-            <Link href="/pipelines" className={buttonVariants({ variant: "outline", size: "sm" })}>
-              <Settings2 className="size-4" />
-              {t("editStages")}
+            <Link href="/reports" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <BarChart3 className="size-4" />
+              {t("report")}
             </Link>
+            {canEditSettings ? (
+              <>
+                <Button variant="outline" size="sm" onClick={() => setAutomationOpen(true)}>
+                  <Zap className="size-4" />
+                  {t("automation.open")}
+                </Button>
+                <Link href="/pipelines" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  <Settings2 className="size-4" />
+                  {t("editStages")}
+                </Link>
+              </>
+            ) : null}
           </div>
         ) : null}
       </header>
